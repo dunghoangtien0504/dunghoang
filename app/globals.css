@@ -230,3 +230,190 @@ body {
   animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   GAME: THOÁT KIẾP LÀM THUÊ
+   Ý tưởng hình ảnh: một bàn cờ in trên giấy kraft. Nền kem, mực
+   xanh rêu, một màu nhấn cam đất duy nhất, một hệ bo góc duy nhất.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Vân giấy rất nhẹ, đặt dưới mọi bề mặt của game */
+.tkl-giay {
+  background-color: #F6F0E4;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(136,134,11,0.055), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(192,57,14,0.045), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Số tiền dùng chữ số đều cột để bảng không nhảy */
+.tkl-so {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Thẻ giấy: viền mảnh, đổ bóng thấp, cảm giác in ấn */
+.tkl-the {
+  background: #FFFDF8;
+  border: 1px solid #E2DCCC;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(13, 43, 26, 0.05), 0 6px 16px -10px rgba(13, 43, 26, 0.18);
+}
+
+/* Vòng focus thấy rõ cho bàn phím, dùng chung toàn game */
+.tkl-focus:focus-visible {
+  outline: 2px solid #C0390E;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+/* Chạm: phản hồi trong 100ms, không làm xô lệch bố cục */
+.tkl-cham {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.tkl-cham:active { transform: scale(0.97); }
+
+@keyframes tklHienDan {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.tkl-hien { animation: tklHienDan 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes tklLac {
+  0%   { transform: rotate(0deg)   scale(1); }
+  25%  { transform: rotate(-14deg) scale(1.08); }
+  50%  { transform: rotate(12deg)  scale(1.08); }
+  75%  { transform: rotate(-7deg)  scale(1.04); }
+  100% { transform: rotate(0deg)   scale(1); }
+}
+.tkl-lac { animation: tklLac 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes tklNhipTim {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 14, 0.32); }
+  50%      { box-shadow: 0 0 0 7px rgba(192, 57, 14, 0); }
+}
+.tkl-nhip { animation: tklNhipTim 1.9s ease-out infinite; }
+
+/* Quân cờ trượt mượt giữa các ô */
+.tkl-quan { transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tkl-hien, .tkl-lac, .tkl-nhip, .tkl-quan, .tkl-cham, .animate-slide-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Chữ phụ của game phải đạt 4.5:1 trên nền kem. Token chung #7A8C7E chỉ được
+   3.5:1 nên trong phạm vi game dùng sắc đậm hơn. */
+.tkl-giay .text-text-muted { color: #5A6C5E; }
+/* Nhãn ô liu cỡ nhỏ cũng vậy: #88860B chỉ được 3.4:1 trên nền kem. */
+.tkl-giay .text-brand-olive { color: #5F5D08; }
+
+/* ═══════════════════════════════════════════════════════════════
+   GAME 3D: chiều sâu bằng CSS transform, không dùng WebGL.
+   Nguyên tắc: chỉ động transform và opacity, không đụng layout,
+   và tắt sạch khi người dùng bật giảm chuyển động.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Mặt bàn: khung gỗ có vát cạnh, ánh sáng đổ từ trên xuống */
+.tkl-ban3d {
+  perspective: 1400px;
+  perspective-origin: 50% 22%;
+}
+.tkl-mat-ban {
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 1024px) {
+  .tkl-mat-ban { transform: rotateX(11deg); }
+}
+
+/* Ô cờ đùn khối: mặt trên + cạnh dày phía dưới */
+.tkl-o3d {
+  transform-style: preserve-3d;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+  will-change: transform;
+}
+.tkl-o3d {
+  box-shadow:
+    0 3px 0 -1px rgba(13, 43, 26, 0.26),
+    0 5px 7px -4px rgba(13, 43, 26, 0.3);
+}
+.tkl-o3d.tkl-o-cao {
+  transform: translateY(-4px) translateZ(18px);
+  box-shadow:
+    0 6px 0 -1px rgba(13, 43, 26, 0.34),
+    0 16px 22px -10px rgba(13, 43, 26, 0.45);
+}
+
+/* Xúc xắc: khối lập phương thật, sáu mặt */
+.tkl-cube {
+  position: relative;
+  width: var(--cd);
+  height: var(--cd);
+  transform-style: preserve-3d;
+  transition: transform 720ms cubic-bezier(0.22, 1.1, 0.36, 1);
+}
+.tkl-mat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  padding: 14%;
+  border-radius: 18%;
+  background: linear-gradient(150deg, #1B4630 0%, #0D2B1A 62%, #08200F 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18), inset 0 -2px 5px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+}
+.tkl-cham3d {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F6F0E4 45%, #C9C1AE 100%);
+  box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.35);
+}
+.tkl-bong-xx {
+  filter: drop-shadow(0 10px 8px rgba(13, 43, 26, 0.28));
+}
+
+/* Quân cờ: vòm nổi có bóng đổ */
+.tkl-quan3d {
+  position: relative;
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 52%),
+    radial-gradient(circle at 68% 82%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 58%);
+  box-shadow: 0 2px 3px rgba(13, 43, 26, 0.45), inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Thẻ bài lật ra khi rút */
+@keyframes tklLatThe {
+  from { opacity: 0; transform: perspective(1100px) rotateX(-26deg) translateY(26px) scale(0.94); }
+  to   { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1); }
+}
+.tkl-lat { animation: tklLatThe 380ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Chồng thẻ phía sau để thấy đây là một cỗ bài. Trên điện thoại thẻ dán
+   sát đáy màn nên không cần lớp này. */
+@media (min-width: 640px) {
+.tkl-chong-the::before,
+.tkl-chong-the::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #F1EBDD;
+  border: 1px solid #E2DCCC;
+  z-index: -1;
+}
+.tkl-chong-the::before { transform: translateY(7px) scale(0.985); }
+.tkl-chong-the::after  { transform: translateY(14px) scale(0.968); opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tkl-mat-ban { transform: none !important; }
+  .tkl-cube, .tkl-o3d, .tkl-lat {
+    transition: none !important;
+    animation: none !important;
+  }
+}

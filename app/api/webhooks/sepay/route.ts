@@ -20,21 +20,35 @@ export async function POST(req: NextRequest) {
     const { content, transferAmount, referenceCode, id: sepayId } = body
 
     // Tìm mã đơn hàng trong nội dung chuyển khoản
-    // Prefix khớp với codePrefix trong lib/products.ts: DH-CT, DH-MINI, DH-K1, DH-K2
-    const orderCodeMatch = content?.match(/DH-(?:CT|MINI|K1|K2|LP|MBA|HDCV)-[A-Z0-9]+/i)
+    // Hỗ trợ cả trường hợp app ngân hàng tự động bỏ dấu gạch ngang (VD: DHMBAX7TO8P thay vì DH-MBA-X7TO8P)
+    const orderCodeMatch = content?.match(/DH-?(CT|MINI|K1|K2|LP|MBA|HDCV)-?([A-Z0-9]+)/i)
     if (!orderCodeMatch) {
       console.log('[sepay] Không có mã DH trong nội dung:', content)
       return NextResponse.json({ message: 'Bỏ qua — không có mã đơn hàng' }, { status: 200 })
     }
 
-    const orderCode = orderCodeMatch[0].toUpperCase()
+    const prefix = orderCodeMatch[1].toUpperCase()
+    const code = orderCodeMatch[2].toUpperCase()
+    const normalizedOrderCode = `DH-${prefix}-${code}`
 
-    // Tìm đơn hàng trong database
-    const { data: order } = await supabaseAdmin
+    // Tìm đơn hàng trong database theo mã chuẩn hóa (DH-PREFIX-CODE), nếu không thấy thử mã thô
+    let { data: order } = await supabaseAdmin
       .from('orders')
       .select('*, subscribers(email, name)')
-      .eq('order_code', orderCode)
-      .single()
+      .eq('order_code', normalizedOrderCode)
+      .maybeSingle()
+
+    if (!order) {
+      const rawCode = orderCodeMatch[0].toUpperCase()
+      const { data: rawOrder } = await supabaseAdmin
+        .from('orders')
+        .select('*, subscribers(email, name)')
+        .eq('order_code', rawCode)
+        .maybeSingle()
+      order = rawOrder
+    }
+
+    const orderCode = order ? order.order_code : normalizedOrderCode
 
     if (!order) {
       // Đơn chưa có — ghi lại để admin xem

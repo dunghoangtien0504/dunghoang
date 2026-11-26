@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meta AI Prompts Generator - Công cụ sao chép nhanh prompt tạo ảnh quảng cáo Meta AI 24/7 trực page tự động.">
+    <title>Meta AI 24/7 - Image Prompt Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-blue: #3b82f6;
+            --accent-pink: #ec4899;
+            --success-color: #10b981;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 40%);
+        }
+
+        header {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border-radius: 9999px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        main {
+            flex-grow: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem 3rem;
+        }
+
+        /* Tabs Container */
+        .tabs-container {
+            margin-bottom: 2rem;
+        }
+
+        .tabs-list {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.35rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Tab Content */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .tab-panel.active {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards Style */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            backdrop-filter: blur(16px);
+            transition: transform var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            background: rgba(236, 72, 153, 0.1);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Prompt Box */
+        .prompt-box {
+            position: relative;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 1.25rem;
+            padding-right: 3.5rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: var(--text-main);
+            width: 2.2rem;
+            height: 2.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .copy-btn svg {
+            width: 1.1rem;
+            height: 1.1rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: #ffffff;
+        }
+
+        /* Action Buttons */
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.75rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.15);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .tab-panel.active {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="badge">Meta AI 24/7 Helper</span>
+            <h1>Image Prompt Generator</h1>
+            <p class="subtitle">Hệ thống gợi ý và sao chép nhanh các cấu trúc prompt tạo ảnh quảng cáo chuyên nghiệp cho Fanpage Meta AI trực ca đêm.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="tabs-container">
+            <div class="tabs-list" role="tablist">
+                <button class="tab-btn active" onclick="switchTab(event, 'midjourney-tab')" role="tab" aria-selected="true">Midjourney V6</button>
+                <button class="tab-btn" onclick="switchTab(event, 'dalle-tab')" role="tab" aria-selected="false">DALL-E 3</button>
+            </div>
+
+            <!-- MIDJOURNEY TAB -->
+            <div id="midjourney-tab" class="tab-panel active" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concept 1: Chốt Đơn Đêm Khuya</span>
+                        <span class="card-tag">Ảnh thực tế (Realistic)</span>
+                    </div>
+                    <p class="card-desc"><strong>Ý nghĩa:</strong> Mô tả chiếc điện thoại tự động rep tin nhắn lúc 2h sáng khi chủ shop đang ngủ, tạo cảm xúc bình yên và tin tưởng. Phù hợp cho Angle 1 (Pain-focused) hoặc Angle 3 (Social Proof).</p>
+                    <div class="prompt-box" id="mj-p1">A photorealistic close-up shot of a modern smartphone lying on a wooden nightstand, at night, soft warm cozy lighting from a bedside lamp in the background. The phone screen is glowing, displaying a Facebook Messenger chat interface with active message bubbles and heart reactions, showcasing automated customer service. Beside the phone, a small digital clock displays 02:15 AM. Extremely detailed, cinematic lighting, shallow depth of field, 8k resolution, shot on 85mm lens, f/1.8 --ar 16:9 --style raw --v 6.0</div>
+                    <button class="copy-btn" onclick="copyPrompt('mj-p1', this)" title="Copy Prompt">
+                        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concept 2: Trực Quan Hóa Hệ Thống AI</span>
+                        <span class="card-tag">Minh họa 3D (3D Tech)</span>
+                    </div>
+                    <p class="card-desc"><strong>Ý nghĩa:</strong> Thể hiện cấu trúc hệ thống thông minh, sơ đồ hóa kết nối tin nhắn và bộ não AI tự động. Tạo cảm giác hiện đại, uy tín và chuyên nghiệp. Phù hợp cho Angle 2 (Curiosity).</p>
+                    <div class="prompt-box" id="mj-p2">A modern 3D illustration of a sleek tablet displaying a customer service dashboard, glowing holographic lines and digital nodes connecting the chat bubbles to a friendly AI brain icon, clean modern home office background, soft neon blue and purple ambient lighting, minimalist, clean details, high-end tech startup aesthetic --ar 16:9 --stylize 250</div>
+                    <button class="copy-btn" onclick="copyPrompt('mj-p2', this)" title="Copy Prompt">
+                        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DALL-E 3 TAB -->
+            <div id="dalle-tab" class="tab-panel" role="tabpanel">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concept 1: Chốt Đơn Đêm Khuya</span>
+                        <span class="card-tag">Ảnh thực tế (Realistic)</span>
+                    </div>
+                    <p class="card-desc"><strong>Ý nghĩa:</strong> Câu văn mô tả chi tiết, hướng dẫn cụ thể cho DALL-E 3 vẽ chính xác giao diện chat Messenger, lời thoại khách hàng, thời gian hiển thị và ánh sáng mịn ban đêm.</p>
+                    <div class="prompt-box" id="dl-p1">A photorealistic close-up shot of a modern smartphone resting on a wooden nightstand in a cozy, dimly lit bedroom at night. In the background, a bedside lamp casts a warm, soft orange glow with a beautiful bokeh effect. The smartphone screen is active and bright, clearly showing a Facebook Messenger chat window. In the chat, a customer asks, "Is size M still available?" at 2:15 AM, and an instant automated friendly reply with a heart emoji is visible. Next to the phone, a small digital clock displays the time "02:15 AM". The shot has a shallow depth of field, with sharp focus on the phone screen and a warm, peaceful vibe.</div>
+                    <button class="copy-btn" onclick="copyPrompt('dl-p1', this)" title="Copy Prompt">
+                        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Concept 2: Trực Quan Hóa Hệ Thống AI</span>
+                        <span class="card-tag">Minh họa 3D (3D Tech)</span>
+                    </div>
+                    <p class="card-desc"><strong>Ý nghĩa:</strong> DALL-E 3 sẽ tạo ra hình ảnh sơ đồ 3D tuyệt đẹp với các biểu tượng và đường nối phát sáng thể hiện quy trình làm việc tự động hóa mượt mà của doanh nghiệp.</p>
+                    <div class="prompt-box" id="dl-p2">A modern 3D illustration of a sleek tablet showing an active customer service dashboard. On the screen, a live Messenger chat has green checkmarks indicating automated success. Glowing holographic lines connect the chat bubbles to a friendly, glowing AI brain icon floating above the tablet. The background is a clean, minimalist home office in soft blue and purple lighting, representing a smooth, automated workflow. High-tech, futuristic but friendly solopreneur vibe.</div>
+                    <button class="copy-btn" onclick="copyPrompt('dl-p2', this)" title="Copy Prompt">
+                        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-container">
+            <button class="btn btn-primary" onclick="downloadMD()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Tải file image-prompts.md
+            </button>
+            <a href="ads-meta-ai-247-v1.md" class="btn btn-secondary" target="_blank">Xem kịch bản Ad Copy</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dunghoangtien0504. Thiết kế chuẩn hệ thống tối ưu hóa AEO/AAFB.</p>
+    </footer>
+
+    <script>
+        function switchTab(evt, tabId) {
+            const panels = document.getElementsByClassName('tab-panel');
+            for (let i = 0; i < panels.length; i++) {
+                panels[i].classList.remove('active');
+            }
+            
+            const tabs = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                tabs[i].setAttribute('aria-selected', 'false');
+            }
+            
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            evt.currentTarget.setAttribute('aria-selected', 'true');
+        }
+
+        function copyPrompt(elementId, btn) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalSvg = btn.innerHTML;
+                btn.classList.add('copied');
+                btn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = originalSvg;
+                }, 2000);
+            });
+        }
+
+        function downloadMD() {
+            const markdownContent = `# Cấu trúc Prompt Tạo Ảnh Quảng Cáo Meta AI 24/7
+
+## Concept 1: Chốt Đơn Đêm Khuya
+- Midjourney:
+A photorealistic close-up shot of a modern smartphone lying on a wooden nightstand, at night, soft warm cozy lighting from a bedside lamp in the background. The phone screen is glowing, displaying a Facebook Messenger chat interface with active message bubbles and heart reactions, showcasing automated customer service. Beside the phone, a small digital clock displays 02:15 AM. Extremely detailed, cinematic lighting, shallow depth of field, 8k resolution, shot on 85mm lens, f/1.8 --ar 16:9 --style raw --v 6.0
+
+- DALL-E 3:
+A photorealistic close-up shot of a modern smartphone resting on a wooden nightstand in a cozy, dimly lit bedroom at night. In the background, a bedside lamp casts a warm, soft orange glow with a beautiful bokeh effect. The smartphone screen is active and bright, clearly showing a Facebook Messenger chat window. In the chat, a customer asks, "Is size M still available?" at 2:15 AM, and an instant automated friendly reply with a heart emoji is visible. Next to the phone, a small digital clock displays the time "02:15 AM". The shot has a shallow depth of field, with sharp focus on the phone screen and a warm, peaceful vibe.
+
+## Concept 2: Trực Quan Hóa Hệ Thống AI
+- Midjourney:
+A modern 3D illustration of a sleek tablet displaying a customer service dashboard, glowing holographic lines and digital nodes connecting the chat bubbles to a friendly AI brain icon, clean modern home office background, soft neon blue and purple ambient lighting, minimalist, clean details, high-end tech startup aesthetic --ar 16:9 --stylize 250
+
+- DALL-E 3:
+A modern 3D illustration of a sleek tablet showing an active customer service dashboard. On the screen, a live Messenger chat has green checkmarks indicating automated success. Glowing holographic lines connect the chat bubbles to a friendly, glowing AI brain icon floating above the tablet. The background is a clean, minimalist home office in soft blue and purple lighting, representing a smooth, automated workflow. High-tech, futuristic but friendly solopreneur vibe.`;
+
+            const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'image-prompts-meta-ai.md');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

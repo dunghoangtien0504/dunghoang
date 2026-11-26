@@ -1,6 +1,16 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+// Các trang có thanh hành động dính đáy riêng thì không hiện nút chat nổi,
+// nếu không hai lớp sẽ chồng lên nhau và che mất nút chính.
+const AN_TREN = ['/thoat-kiep-lam-thue']
 
 export default function FloatingButtons() {
+  const duongDan = usePathname()
+  if (AN_TREN.some(d => duongDan?.startsWith(d))) return null
+
   return (
     <>
       <Link
