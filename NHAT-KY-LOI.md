@@ -2,10 +2,17 @@
 
 Mục mới ở trên cùng. Repo công khai: không ghi thông tin khách hay giá trị bí mật.
 
+## 2026-11-26 — Claude gửi thư cho học viên kèm địa chỉ trả lời thuộc hệ thống khác
+- **Hiện tượng:** thư gửi tay cho học viên có reply-to là một địa chỉ cá nhân không thuộc hệ thống này.
+- **Nguyên nhân gốc:** Claude chép địa chỉ gắn cứng trong `lib/resend.ts`, không cho người dùng xem người gửi, reply-to và nội dung trước khi gửi. Git trên máy cũng dùng địa chỉ đó làm tác giả commit.
+- **Đã sửa:** thay reply-to trong `lib/resend.ts` bằng địa chỉ người dùng cung cấp. Thư đã gửi không thu hồi được.
+- **Luật:** trước khi gửi thư ra ngoài, đưa người dùng duyệt người nhận, người gửi, reply-to và nội dung.
+- **Kiểm tra lại:** tìm địa chỉ cũ trong mã nguồn không còn kết quả; gửi thư thử và xem header Reply-To.
+
 ## 2026-11-26 — VS Code "Sync Changes" báo lỗi "Git: From https://github.com/..."
 - **Hiện tượng:** bấm Sync khi nhánh main vừa ahead 1 vừa behind 2, hiện hộp lỗi chỉ có dòng "From <url>".
 - **Nguyên nhân gốc:** (suy ra từ trạng thái repo, chưa đọc Git Log) hai nhánh đã rẽ, chưa cấu hình `pull.rebase` nên `git pull` dừng; VS Code chỉ hiện dòng đầu của output.
-- **Đã sửa:** chưa. Đề xuất `git pull --no-rebase` (merge thử không xung đột) rồi mới push.
+- **Đã sửa:** gỡ file rác khỏi Git (ae5d473), merge origin/main (0148a3e), build bản sạch đạt, đã push; trang mới trả về 200.
 - **Luật:** trước khi Sync, kéo commit mới về trước khi commit; đọc commit sắp đẩy vì push main sẽ deploy và repo công khai.
 - **Kiểm tra lại:** `git status -sb` không còn "behind".
 

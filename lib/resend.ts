@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 export const resend = new Resend(process.env.RESEND_API_KEY)
 
 export const FROM_EMAIL = 'Dũng Hoàng <dung@dunghoang.com>'
-export const REPLY_TO   = 'nhamha240587@gmail.com'
+export const REPLY_TO   = 'mrkuken95@gmail.com'
 
 // Gửi 1 email đơn giản
 export async function sendEmail({
