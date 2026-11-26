@@ -2,6 +2,13 @@
 
 Mục mới ở trên cùng. Repo công khai: không ghi thông tin khách hay giá trị bí mật.
 
+## 2026-11-26 — Lệnh gửi thư và lệnh rà soát bị chặn quyền
+- **Hiện tượng:** lệnh gửi thư bù bị chế độ tự động chặn; một lệnh rà soát bị bộ lọc riêng tư chặn.
+- **Nguyên nhân gốc:** Claude hiểu câu duyệt ngắn, chưa rõ ý là đồng ý gửi thư; lệnh rà soát đọc địa chỉ email tài khoản chung với lệnh gọi mạng.
+- **Đã sửa:** không gửi thư, báo lại người dùng; tách lệnh rà soát và bỏ phần đọc email.
+- **Luật:** gửi thư ra ngoài cần câu đồng ý nêu rõ việc gửi; không đọc email tài khoản trong lệnh có gọi mạng.
+- **Kiểm tra lại:** hỏi trạng thái thư bù trước khi coi là xong.
+
 ## 2026-11-26 — Claude gửi thư cho học viên kèm địa chỉ trả lời thuộc hệ thống khác
 - **Hiện tượng:** thư gửi tay cho học viên có reply-to là một địa chỉ cá nhân không thuộc hệ thống này.
 - **Nguyên nhân gốc:** Claude chép địa chỉ gắn cứng trong `lib/resend.ts`, không cho người dùng xem người gửi, reply-to và nội dung trước khi gửi. Git trên máy cũng dùng địa chỉ đó làm tác giả commit.
