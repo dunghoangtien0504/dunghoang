@@ -36,7 +36,7 @@ function CopyBtn({ value }: { value: string }) {
     setTimeout(() => setCopied(false), 2000)
   }
   return (
-    <button onClick={copy} className="p-1.5 rounded-lg hover:bg-[#F6F0E4] transition-colors text-[#3D6B4A]">
+    <button onClick={copy} className="p-1.5 rounded-lg hover:bg-[#FBFAF7] transition-colors text-[#4A605A]">
       {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
     </button>
   )
@@ -184,10 +184,10 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
       <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto">
 
         {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-[#DDD8CB] px-6 py-4 flex items-center justify-between rounded-t-3xl z-10">
-          <h2 className="font-bold text-[#0D2B1A] text-base">{headerTitle()}</h2>
-          <button onClick={onClose} className="p-2 hover:bg-[#F6F0E4] rounded-xl transition-colors">
-            <X className="w-5 h-5 text-[#7A8C7E]" />
+        <div className="sticky top-0 bg-white border-b border-[#E2DFDA] px-6 py-4 flex items-center justify-between rounded-t-3xl z-10">
+          <h2 className="font-bold text-[#002D31] text-base">{headerTitle()}</h2>
+          <button onClick={onClose} className="p-2 hover:bg-[#FBFAF7] rounded-xl transition-colors">
+            <X className="w-5 h-5 text-[#6B6B6B]" />
           </button>
         </div>
 
@@ -196,52 +196,52 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: CHECKING ── */}
           {step === 'checking' && (
             <div className="flex items-center justify-center py-10">
-              <Loader2 className="w-6 h-6 animate-spin text-[#3D6B4A]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#4A605A]" />
             </div>
           )}
 
           {/* ── STEP: REGISTER ── */}
           {step === 'register' && (
             <form onSubmit={handleRegister} className="space-y-4">
-              <div className="bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-2xl p-4 text-sm text-[#3D6B4A] leading-relaxed">
+              <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-2xl p-4 text-sm text-[#4A605A] leading-relaxed">
                 Tạo tài khoản miễn phí để mua khóa học và truy cập khu học viên. Chỉ mất 30 giây.
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-sm font-medium text-[#3D6B4A] mb-1.5">Họ tên</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Họ tên</label>
                   <input
                     type="text"
                     value={regName}
                     onChange={e => setRegName(e.target.value)}
                     placeholder="Tên của bạn"
-                    className="w-full h-11 px-4 rounded-xl border border-[#DDD8CB] bg-[#FAF7F2] text-[#0D2B1A] placeholder:text-[#7A8C7E] focus:outline-none focus:border-[#3D6B4A] focus:ring-2 focus:ring-[#3D6B4A]/20 transition-all text-sm"
+                    className="w-full h-11 px-4 rounded-xl border border-[#E2DFDA] bg-[#F5F3EF] text-[#002D31] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#4A605A] focus:ring-2 focus:ring-[#4A605A]/20 transition-all text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#3D6B4A] mb-1.5">Email</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Email</label>
                   <input
                     type="email"
                     value={regEmail}
                     onChange={e => setRegEmail(e.target.value)}
                     placeholder="email@cuaban.com"
-                    className="w-full h-11 px-4 rounded-xl border border-[#DDD8CB] bg-[#FAF7F2] text-[#0D2B1A] placeholder:text-[#7A8C7E] focus:outline-none focus:border-[#3D6B4A] focus:ring-2 focus:ring-[#3D6B4A]/20 transition-all text-sm"
+                    className="w-full h-11 px-4 rounded-xl border border-[#E2DFDA] bg-[#F5F3EF] text-[#002D31] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#4A605A] focus:ring-2 focus:ring-[#4A605A]/20 transition-all text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#3D6B4A] mb-1.5">Mật khẩu</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Mật khẩu</label>
                   <div className="relative">
                     <input
                       type={showPw ? 'text' : 'password'}
                       value={regPassword}
                       onChange={e => setRegPassword(e.target.value)}
                       placeholder="Ít nhất 6 ký tự"
-                      className="w-full h-11 px-4 pr-11 rounded-xl border border-[#DDD8CB] bg-[#FAF7F2] text-[#0D2B1A] placeholder:text-[#7A8C7E] focus:outline-none focus:border-[#3D6B4A] focus:ring-2 focus:ring-[#3D6B4A]/20 transition-all text-sm"
+                      className="w-full h-11 px-4 pr-11 rounded-xl border border-[#E2DFDA] bg-[#F5F3EF] text-[#002D31] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#4A605A] focus:ring-2 focus:ring-[#4A605A]/20 transition-all text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPw(p => !p)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A8C7E] hover:text-[#3D6B4A]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B6B6B] hover:text-[#4A605A]"
                     >
                       {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -259,7 +259,7 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
               <button
                 type="submit"
                 disabled={regLoading}
-                className="w-full h-12 bg-[#0D2B1A] hover:bg-[#1a4a2e] text-white font-bold rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full h-12 bg-[#002D31] hover:bg-[#1A4335] text-white font-bold rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {regLoading
                   ? <><Loader2 className="w-4 h-4 animate-spin" /> Đang tạo tài khoản...</>
@@ -267,9 +267,9 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
                 }
               </button>
 
-              <p className="text-center text-xs text-[#7A8C7E]">
+              <p className="text-center text-xs text-[#6B6B6B]">
                 Đã có tài khoản?{' '}
-                <a href="/portal/login" className="text-[#3D6B4A] underline font-medium">
+                <a href="/portal/login" className="text-[#4A605A] underline font-medium">
                   Đăng nhập tại đây
                 </a>
               </p>
@@ -279,30 +279,30 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: REGISTER SUCCESS ── */}
           {step === 'register-success' && (
             <div className="text-center space-y-5 py-4">
-              <div className="w-16 h-16 bg-[#EAF5EF] rounded-2xl flex items-center justify-center mx-auto">
-                <CheckCircle className="w-8 h-8 text-[#2D7A4F]" />
+              <div className="w-16 h-16 bg-[#EDF2EF] rounded-2xl flex items-center justify-center mx-auto">
+                <CheckCircle className="w-8 h-8 text-[#1A4335]" />
               </div>
 
               <div className="space-y-2">
-                <p className="font-bold text-[#0D2B1A] text-lg">Đăng ký thành công!</p>
-                <p className="text-[#3D6B4A] text-sm leading-relaxed">
+                <p className="font-bold text-[#002D31] text-lg">Đăng ký thành công!</p>
+                <p className="text-[#4A605A] text-sm leading-relaxed">
                   Mình vừa gửi email kích hoạt tài khoản về{' '}
-                  <strong className="text-[#0D2B1A]">{regDoneEmail}</strong>.
+                  <strong className="text-[#002D31]">{regDoneEmail}</strong>.
                 </p>
               </div>
 
-              <div className="bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-2xl p-4 text-sm text-[#3D6B4A] leading-relaxed text-left space-y-2">
+              <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-2xl p-4 text-sm text-[#4A605A] leading-relaxed text-left space-y-2">
                 <p className="font-semibold">Bước tiếp theo:</p>
-                <ol className="list-decimal list-inside space-y-1.5 text-[#3D6B4A]">
+                <ol className="list-decimal list-inside space-y-1.5 text-[#4A605A]">
                   <li>Mở email và click link kích hoạt</li>
                   <li>Quay lại trang này và đăng nhập</li>
                   <li>Bấm mua khóa học và thanh toán</li>
                 </ol>
               </div>
 
-              <div className="bg-[#FAF7F2] border border-[#DDD8CB] rounded-xl p-3 text-xs text-[#7A8C7E]">
+              <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-xl p-3 text-xs text-[#6B6B6B]">
                 Không thấy email? Kiểm tra thư mục <strong>Spam / Quảng cáo</strong>. Hoặc nhắn{' '}
-                <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="text-[#3D6B4A] underline">
+                <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="text-[#4A605A] underline">
                   @kenthoang
                 </a>{' '}
                 để được hỗ trợ.
@@ -310,7 +310,7 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
 
               <button
                 onClick={onClose}
-                className="w-full h-11 bg-[#0D2B1A] hover:bg-[#1a4a2e] text-white font-semibold rounded-xl transition-colors text-sm"
+                className="w-full h-11 bg-[#002D31] hover:bg-[#1A4335] text-white font-semibold rounded-xl transition-colors text-sm"
               >
                 Đã hiểu, đóng lại
               </button>
@@ -320,30 +320,30 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: FORM ── */}
           {step === 'form' && (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-2xl p-4 text-sm text-[#3D6B4A] leading-relaxed">
+              <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-2xl p-4 text-sm text-[#4A605A] leading-relaxed">
                 Điền tên + email, mình tạo mã đơn riêng cho bạn. Sau khi chuyển khoản đúng mã,
                 hệ thống tự kích hoạt và gửi link vào khu học trong 1–2 phút. Không cần tạo tài khoản trước.
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-sm font-medium text-[#3D6B4A] mb-1.5">Tên của bạn</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Tên của bạn</label>
                   <input
                     type="text"
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="Mình gọi bạn là..."
-                    className="w-full h-11 px-4 rounded-xl border border-[#DDD8CB] bg-[#FAF7F2] text-[#0D2B1A] placeholder:text-[#7A8C7E] focus:outline-none focus:border-[#3D6B4A] focus:ring-2 focus:ring-[#3D6B4A]/20 transition-all text-sm"
+                    className="w-full h-11 px-4 rounded-xl border border-[#E2DFDA] bg-[#F5F3EF] text-[#002D31] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#4A605A] focus:ring-2 focus:ring-[#4A605A]/20 transition-all text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#3D6B4A] mb-1.5">Email nhận khoá học</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Email nhận khoá học</label>
                   <input
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="email@cuaban.com"
-                    className="w-full h-11 px-4 rounded-xl border border-[#DDD8CB] bg-[#FAF7F2] text-[#0D2B1A] placeholder:text-[#7A8C7E] focus:outline-none focus:border-[#3D6B4A] focus:ring-2 focus:ring-[#3D6B4A]/20 transition-all text-sm"
+                    className="w-full h-11 px-4 rounded-xl border border-[#E2DFDA] bg-[#F5F3EF] text-[#002D31] placeholder:text-[#6B6B6B] focus:outline-none focus:border-[#4A605A] focus:ring-2 focus:ring-[#4A605A]/20 transition-all text-sm"
                   />
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-12 bg-[#C0390E] hover:bg-[#A0300B] text-white font-bold rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full h-12 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-bold rounded-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {loading
                   ? <><Loader2 className="w-4 h-4 animate-spin" /> Đang tạo đơn...</>
@@ -371,31 +371,31 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: QR ── */}
           {step === 'qr' && order && (
             <div className="space-y-4">
-              <div className="bg-[#FAF7F2] border border-[#DDD8CB] rounded-2xl p-4 flex justify-between items-start">
+              <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-4 flex justify-between items-start">
                 <div>
-                  <p className="text-xs text-[#7A8C7E] mb-0.5">{order.product.name}</p>
-                  <p className="font-bold text-[#0D2B1A] text-xl">{formatVND(order.amount)}</p>
+                  <p className="text-xs text-[#6B6B6B] mb-0.5">{order.product.name}</p>
+                  <p className="font-bold text-[#002D31] text-xl">{formatVND(order.amount)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-[#7A8C7E] mb-0.5">Mã đơn hàng</p>
+                  <p className="text-xs text-[#6B6B6B] mb-0.5">Mã đơn hàng</p>
                   <div className="flex items-center gap-1">
-                    <p className="font-mono font-bold text-[#0D2B1A] text-sm">{order.orderCode}</p>
+                    <p className="font-mono font-bold text-[#002D31] text-sm">{order.orderCode}</p>
                     <CopyBtn value={order.orderCode} />
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-col items-center gap-3">
-                <div className="bg-white border-2 border-[#DDD8CB] rounded-2xl p-3 shadow-sm">
+                <div className="bg-white border-2 border-[#E2DFDA] rounded-2xl p-3 shadow-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={order.qrUrl} alt="QR thanh toán" width={220} height={220} className="rounded-xl" />
                 </div>
-                <p className="text-xs text-[#7A8C7E] text-center">
+                <p className="text-xs text-[#6B6B6B] text-center">
                   Quét bằng app ngân hàng bất kỳ — số tiền và mã đã điền sẵn
                 </p>
               </div>
 
-              <div className="bg-[#FAF7F2] border border-[#DDD8CB] rounded-2xl p-4 space-y-2.5 text-sm">
+              <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-4 space-y-2.5 text-sm">
                 {[
                   { label: 'Ngân hàng',     value: order.bank.code },
                   { label: 'Số tài khoản',  value: order.bank.account },
@@ -404,8 +404,8 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
                   { label: 'Nội dung CK',   value: order.orderCode, copy: true, highlight: true },
                 ].map((row, i) => (
                   <div key={i} className="flex justify-between items-center">
-                    <span className="text-[#7A8C7E]">{row.label}</span>
-                    <div className={`flex items-center gap-1 ${row.highlight ? 'font-bold text-[#C0390E]' : 'font-semibold text-[#0D2B1A]'}`}>
+                    <span className="text-[#6B6B6B]">{row.label}</span>
+                    <div className={`flex items-center gap-1 ${row.highlight ? 'font-bold text-[#DC143C]' : 'font-semibold text-[#002D31]'}`}>
                       <span className="font-mono text-sm">{row.value}</span>
                       {row.copy && <CopyBtn value={row.value} />}
                     </div>
@@ -413,15 +413,15 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 text-sm text-[#3D6B4A] bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-xl px-4 py-3">
+              <div className="flex items-center gap-2 text-sm text-[#4A605A] bg-[#EDF2EF] border border-[#1A4335]/20 rounded-xl px-4 py-3">
                 <Loader2 className="w-4 h-4 animate-spin flex-shrink-0" />
                 <span>Đang chờ xác nhận thanh toán... tự động kích hoạt sau 1–2 phút.</span>
               </div>
 
-              <p className="text-center text-xs text-[#7A8C7E]">
+              <p className="text-center text-xs text-[#6B6B6B]">
                 Chuyển xong chưa thấy kích hoạt?{' '}
                 <a href={TELEGRAM} target="_blank" rel="noopener noreferrer"
-                   className="text-[#3D6B4A] underline font-medium inline-flex items-center gap-0.5">
+                   className="text-[#4A605A] underline font-medium inline-flex items-center gap-0.5">
                   Nhắn @kenthoang <ExternalLink className="w-3 h-3" />
                 </a>
               </p>
@@ -431,26 +431,26 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: PAID ── */}
           {step === 'paid' && (
             <div className="text-center space-y-4 py-4">
-              <div className="w-16 h-16 bg-[#EAF5EF] rounded-2xl flex items-center justify-center mx-auto">
-                <CheckCircle className="w-8 h-8 text-[#2D7A4F]" />
+              <div className="w-16 h-16 bg-[#EDF2EF] rounded-2xl flex items-center justify-center mx-auto">
+                <CheckCircle className="w-8 h-8 text-[#1A4335]" />
               </div>
               <div className="space-y-1">
-                <p className="font-bold text-[#0D2B1A] text-lg">Nhận được tiền rồi ^^</p>
-                <p className="text-[#3D6B4A] text-sm leading-relaxed">
+                <p className="font-bold text-[#002D31] text-lg">Nhận được tiền rồi ^^</p>
+                <p className="text-[#4A605A] text-sm leading-relaxed">
                   Mình vừa gửi email về <strong>{email}</strong> — trong đó có
                   <strong> link 1 chạm vào thẳng khu học</strong> (không cần nhớ mật khẩu).
                   Kiểm tra inbox và cả thư mục spam nha.
                 </p>
               </div>
-              <div className="bg-[#FAF7F2] border border-[#DDD8CB] rounded-xl p-4 text-sm text-[#7A8C7E]">
+              <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-xl p-4 text-sm text-[#6B6B6B]">
                 Câu hỏi gì nhắn mình qua{' '}
-                <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="text-[#3D6B4A] underline font-medium">
+                <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="text-[#4A605A] underline font-medium">
                   @kenthoang
                 </a>{' '}
                 nha.
               </div>
               <button onClick={onClose}
-                className="w-full h-11 bg-[#0D2B1A] hover:bg-[#1a4a2e] text-white font-semibold rounded-xl transition-colors text-sm">
+                className="w-full h-11 bg-[#002D31] hover:bg-[#1A4335] text-white font-semibold rounded-xl transition-colors text-sm">
                 Đóng
               </button>
             </div>
@@ -460,10 +460,10 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {step === 'error' && (
             <div className="text-center space-y-4 py-4">
               <AlertCircle className="w-12 h-12 text-[#DC2626] mx-auto" />
-              <p className="text-[#0D2B1A] font-semibold">Có lỗi rồi...</p>
-              <p className="text-sm text-[#7A8C7E]">
+              <p className="text-[#002D31] font-semibold">Có lỗi rồi...</p>
+              <p className="text-sm text-[#6B6B6B]">
                 Nhắn mình qua{' '}
-                <a href={TELEGRAM} className="text-[#3D6B4A] underline">@kenthoang</a>{' '}
+                <a href={TELEGRAM} className="text-[#4A605A] underline">@kenthoang</a>{' '}
                 để được hỗ trợ nha.
               </p>
             </div>

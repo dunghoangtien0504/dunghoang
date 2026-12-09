@@ -150,18 +150,18 @@ export default function DashboardPage() {
               <AreaChart data={revenueChart} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gRev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#C0390E" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#C0390E" stopOpacity={0.02} />
+                    <stop offset="0%" stopColor="#DC143C" stopOpacity={0.3} />
+                    <stop offset="100%" stopColor="#DC143C" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-                <XAxis dataKey="date" tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis tickFormatter={v => fmtVND(v)} tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis tickFormatter={v => fmtVND(v)} tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(v: number) => [fmtVND(v), 'Doanh thu']}
-                  contentStyle={{ borderRadius: 12, border: '1px solid #DDD8CB', fontSize: 11 }}
+                  contentStyle={{ borderRadius: 12, border: '1px solid #E2DFDA', fontSize: 11 }}
                 />
-                <Area type="monotone" dataKey="revenue" stroke="#C0390E" strokeWidth={2} fill="url(#gRev)" />
+                <Area type="monotone" dataKey="revenue" stroke="#DC143C" strokeWidth={2} fill="url(#gRev)" />
               </AreaChart>
             </ResponsiveContainer>
           ) : (

@@ -86,9 +86,9 @@ export function GrowBar({
 }) {
   const { ref, shown } = useInView(0.3)
   return (
-    <div ref={ref} className="h-2 bg-[#FAF7F2] rounded-full overflow-hidden">
+    <div ref={ref} className="h-2 bg-[#F5F3EF] rounded-full overflow-hidden">
       <div
-        className={className ?? 'h-full bg-[#88860B]/60 rounded-full'}
+        className={className ?? 'h-full bg-[#B8882D]/60 rounded-full'}
         style={{
           width: shown ? `${pct}%` : '0%',
           transition: `width 900ms ${EASE} ${delay}ms`,

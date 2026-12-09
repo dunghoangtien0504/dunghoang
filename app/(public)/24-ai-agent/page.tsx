@@ -54,11 +54,11 @@ const FAQS = [
 function AccordionItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="border border-[#DDD8CB] rounded-2xl overflow-hidden bg-white transition-all duration-200 hover:border-[#3D6B4A]/30">
+    <div className="border border-[#E2DFDA] rounded-2xl overflow-hidden bg-white transition-all duration-200 hover:border-[#4A605A]/30">
       <button onClick={() => setOpen(o => !o)}
-        className="w-full text-left px-5 py-4 flex items-start justify-between gap-3 bg-white hover:bg-[#FAF7F2] transition-colors">
-        <span className="font-bold text-[#0D2B1A] text-sm leading-snug">{q}</span>
-        <span className={`text-[#C0390E] font-bold flex-shrink-0 text-lg transition-transform duration-200 ${open ? 'rotate-45' : ''}`}>+</span>
+        className="w-full text-left px-5 py-4 flex items-start justify-between gap-3 bg-white hover:bg-[#F5F3EF] transition-colors">
+        <span className="font-bold text-[#002D31] text-sm leading-snug">{q}</span>
+        <span className={`text-[#DC143C] font-bold flex-shrink-0 text-lg transition-transform duration-200 ${open ? 'rotate-45' : ''}`}>+</span>
       </button>
       <div className={`grid transition-all duration-200 ease-in-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
         <div className="overflow-hidden">
@@ -85,32 +85,32 @@ export default function Khoa1Page() {
   const open = () => setShowCheckout(true)
 
   return (
-    <div className="min-h-dvh bg-[#FAF7F0] font-sans text-[#0D2B1A]">
+    <div className="min-h-dvh bg-[#F5F3EF] font-sans text-[#002D31]">
 
       {/* [0] ANNOUNCEMENT BAR */}
-      <div className="bg-[#0D2B1A] text-[#F6F0E4] text-center py-2.5 px-4 text-xs sm:text-sm font-semibold tracking-wide relative z-20">
-        <Gift size={14} className="inline -mt-0.5 mr-1.5 text-[#8BC34A]" />
+      <div className="bg-[#002D31] text-[#FBFAF7] text-center py-2.5 px-4 text-xs sm:text-sm font-semibold tracking-wide relative z-20">
+        <Gift size={14} className="inline -mt-0.5 mr-1.5 text-[#C9A04A]" />
         Bonus file BRAND_DNA + Content 30 ngày kèm theo · Bảo hành 14 ngày hoàn 100%
       </div>
 
       {/* [1] HERO — light, 2 cột trên desktop */}
-      <section ref={heroRef} className="relative bg-[#FAF7F0] px-4 pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#DDD8CB] overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#3D6B4A]/5 rounded-full blur-3xl pointer-events-none" />
+      <section ref={heroRef} className="relative bg-[#F5F3EF] px-4 pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#E2DFDA] overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#4A605A]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14 items-center">
 
           <div className="space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-white border border-[#DDD8CB] text-[#3D6B4A] text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C0390E] animate-pulse" />
+            <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFDA] text-[#4A605A] text-xs font-semibold px-4 py-1.5 rounded-full shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#DC143C] animate-pulse" />
               Khóa 1 · Bản Tự Lập · 24 AI Agent for Business
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#0D2B1A] leading-[1.1] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#002D31] leading-[1.1] tracking-tight">
               24 AI agent
               <br />
-              <span className="text-[#C0390E]">làm việc thay bạn mỗi ngày</span>
+              <span className="text-[#DC143C]">làm việc thay bạn mỗi ngày</span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#3D6B4A] font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#4A605A] font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Không phải lý thuyết. Là SOP đang chạy thật trong business của mình.
             </p>
 
@@ -121,28 +121,28 @@ export default function Khoa1Page() {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2">
               <button onClick={open}
-                className="h-14 px-8 bg-[#C0390E] hover:bg-[#A83208] active:scale-[0.98] text-white text-base font-bold rounded-2xl transition-all duration-200 shadow-lg shadow-[#C0390E]/20 flex items-center justify-center gap-2 group">
+                className="h-14 px-8 bg-[#DC143C] hover:bg-[#B30E2F] active:scale-[0.98] text-white text-base font-bold rounded-2xl transition-all duration-200 shadow-lg shadow-[#DC143C]/20 flex items-center justify-center gap-2 group">
                 Tôi Muốn Bắt Đầu Hôm Nay
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <a href="#24-skill"
-                className="h-14 px-6 bg-white border border-[#DDD8CB] hover:border-[#3D6B4A]/40 text-[#0D2B1A] text-sm font-semibold rounded-2xl flex items-center justify-center transition-all duration-200">
+                className="h-14 px-6 bg-white border border-[#E2DFDA] hover:border-[#4A605A]/40 text-[#002D31] text-sm font-semibold rounded-2xl flex items-center justify-center transition-all duration-200">
                 Xem đủ 24 AI agent
               </a>
             </div>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-gray-500 font-medium pt-1">
-              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#2D7A4F]" /> Hoàn 100% trong 14 ngày</span>
-              <span className="flex items-center gap-1.5"><Zap size={14} className="text-[#2D7A4F]" /> Khu học online mở 24/7</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-[#1A4335]" /> Hoàn 100% trong 14 ngày</span>
+              <span className="flex items-center gap-1.5"><Zap size={14} className="text-[#1A4335]" /> Khu học online mở 24/7</span>
             </div>
           </div>
 
           {/* Thẻ tóm tắt offer */}
           <div className="hidden lg:block">
-            <div className="bg-white border border-[#DDD8CB] rounded-3xl shadow-xl shadow-[#0D2B1A]/5 overflow-hidden">
-              <div className="bg-[#0D2B1A] px-6 py-4 flex items-center justify-between">
-                <p className="text-[#F6F0E4] font-bold text-sm">24 AI Agent for Business</p>
-                <span className="text-[10px] font-bold text-[#8BC34A] bg-[#8BC34A]/10 border border-[#8BC34A]/25 px-2 py-0.5 rounded-full">DÙNG THẬT 2 NĂM</span>
+            <div className="bg-white border border-[#E2DFDA] rounded-3xl shadow-xl shadow-[#002D31]/5 overflow-hidden">
+              <div className="bg-[#002D31] px-6 py-4 flex items-center justify-between">
+                <p className="text-[#FBFAF7] font-bold text-sm">24 AI Agent for Business</p>
+                <span className="text-[10px] font-bold text-[#C9A04A] bg-[#C9A04A]/10 border border-[#C9A04A]/25 px-2 py-0.5 rounded-full">DÙNG THẬT 2 NĂM</span>
               </div>
               <div className="p-6 space-y-4">
                 {[
@@ -154,20 +154,20 @@ export default function Khoa1Page() {
                   const Icon = r.icon
                   return (
                     <div key={i} className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#EAF5EF] flex items-center justify-center flex-shrink-0">
-                        <Icon size={15} className="text-[#2D7A4F]" />
+                      <div className="w-8 h-8 rounded-lg bg-[#EDF2EF] flex items-center justify-center flex-shrink-0">
+                        <Icon size={15} className="text-[#1A4335]" />
                       </div>
                       <p className="text-sm text-gray-700 leading-snug pt-1.5">{r.text}</p>
                     </div>
                   )
                 })}
-                <div className="border-t border-[#DDD8CB] pt-4 flex items-end justify-between">
+                <div className="border-t border-[#E2DFDA] pt-4 flex items-end justify-between">
                   <div>
                     <p className="text-xs text-gray-400 line-through">Giá trị 16.747.686đ</p>
-                    <p className="text-3xl font-black text-[#0D2B1A]">868.686đ</p>
+                    <p className="text-3xl font-black text-[#002D31]">868.686đ</p>
                   </div>
                   <button onClick={open}
-                    className="h-11 px-5 bg-[#C0390E] hover:bg-[#A83208] text-white text-sm font-bold rounded-xl transition-colors">
+                    className="h-11 px-5 bg-[#DC143C] hover:bg-[#B30E2F] text-white text-sm font-bold rounded-xl transition-colors">
                     Đăng ký
                   </button>
                 </div>
@@ -178,7 +178,7 @@ export default function Khoa1Page() {
       </section>
 
       {/* [2] TRUST BAR */}
-      <section className="bg-white border-b border-[#DDD8CB]/80 py-6 px-4">
+      <section className="bg-white border-b border-[#E2DFDA]/80 py-6 px-4">
         <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {[
             { icon: Users,       n:'1 người', label:'vận hành cả business' },
@@ -189,8 +189,8 @@ export default function Khoa1Page() {
             const Icon = s.icon
             return (
               <div key={s.n} className="space-y-1">
-                <Icon size={18} className="mx-auto text-[#3D6B4A]" />
-                <p className="text-xl sm:text-2xl font-extrabold text-[#0D2B1A] tracking-tight">{s.n}</p>
+                <Icon size={18} className="mx-auto text-[#4A605A]" />
+                <p className="text-xl sm:text-2xl font-extrabold text-[#002D31] tracking-tight">{s.n}</p>
                 <p className="text-xs text-gray-500 font-medium leading-tight">{s.label}</p>
               </div>
             )
@@ -199,11 +199,11 @@ export default function Khoa1Page() {
       </section>
 
       {/* [3] PAIN — 3 lớp: Symptom · Consequence · Identity */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-8">
           <div className="space-y-3 text-center">
-            <span className="inline-block text-xs font-bold text-[#C0390E] uppercase tracking-widest bg-[#C0390E]/5 border border-[#C0390E]/15 px-3 py-1 rounded-full">Bức tranh quen thuộc</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0D2B1A] leading-tight">
+            <span className="inline-block text-xs font-bold text-[#DC143C] uppercase tracking-widest bg-[#DC143C]/5 border border-[#DC143C]/15 px-3 py-1 rounded-full">Bức tranh quen thuộc</span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#002D31] leading-tight">
               Bạn đang trả lương cho 1 người<br/>nhưng làm việc của 4-5 người
             </h2>
           </div>
@@ -213,34 +213,34 @@ export default function Khoa1Page() {
             <p>Không phải vì bạn thích làm vậy. Mà vì không ai làm thay. Còn thuê người thì thêm tiền, thêm quản lý, thêm rủi ro.</p>
           </div>
 
-          <div className="bg-white border border-[#DDD8CB] rounded-2xl p-6 space-y-3">
-            <p className="font-bold text-[#0D2B1A] text-sm">Tiếp tục 6 tháng nữa như vầy:</p>
+          <div className="bg-white border border-[#E2DFDA] rounded-2xl p-6 space-y-3">
+            <p className="font-bold text-[#002D31] text-sm">Tiếp tục 6 tháng nữa như vầy:</p>
             {[
               'Bạn đốt cạn sức mà doanh số không scale được, vì bottleneck là chính bạn.',
               'Cơ hội bỏ lỡ không phải vì thiếu sản phẩm tốt, mà vì không có thời gian làm marketing đúng cách.',
               'Nhân viên AI của đối thủ đang làm việc 24/7 trong khi bạn vẫn tự gõ từng chữ.',
             ].map((p, i) => (
               <div key={i} className="flex items-start gap-2">
-                <ArrowRight size={14} className="text-[#C0390E] mt-1 flex-shrink-0" />
+                <ArrowRight size={14} className="text-[#DC143C] mt-1 flex-shrink-0" />
                 <p className="text-sm text-gray-700">{p}</p>
               </div>
             ))}
           </div>
 
-          <div className="border-l-4 border-[#C0390E] pl-4 space-y-3">
+          <div className="border-l-4 border-[#DC143C] pl-4 space-y-3">
             <p className="text-gray-700 leading-relaxed">
               Có một khoảnh khắc mình nhận ra mình không còn là chủ business nữa.
             </p>
             <p className="text-gray-700 leading-relaxed">
               Mình là nhân viên. Nhân viên của chính mình. Không lương, không nghỉ, không thăng tiến.
             </p>
-            <p className="font-bold text-[#0D2B1A]">
+            <p className="font-bold text-[#002D31]">
               24 AI agent trong Khóa 1 là để thay đổi điều đó.
             </p>
           </div>
 
           <button onClick={open}
-            className="w-full h-14 bg-[#0D2B1A] hover:bg-[#153f27] active:scale-[0.98] text-[#F6F0E4] font-bold rounded-2xl transition-all duration-200 shadow-md flex items-center justify-center gap-2">
+            className="w-full h-14 bg-[#002D31] hover:bg-[#0A3D41] active:scale-[0.98] text-[#FBFAF7] font-bold rounded-2xl transition-all duration-200 shadow-md flex items-center justify-center gap-2">
             Tôi Không Muốn Làm Nhân Viên Cho Chính Mình Nữa
             <ArrowRight size={17} />
           </button>
@@ -248,11 +248,11 @@ export default function Khoa1Page() {
       </section>
 
       {/* [4] BRIDGE/STORY — Before-After Story */}
-      <section className="bg-white border-y border-[#DDD8CB]/80 px-4 py-20">
+      <section className="bg-white border-y border-[#E2DFDA]/80 px-4 py-20">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="space-y-3 text-center">
-            <span className="inline-block text-xs font-bold text-[#88860B] uppercase tracking-widest bg-[#88860B]/10 border border-[#88860B]/25 px-3 py-1 rounded-full">Cách mình đến đây</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0D2B1A] leading-tight">
+            <span className="inline-block text-xs font-bold text-[#B8882D] uppercase tracking-widest bg-[#B8882D]/10 border border-[#B8882D]/25 px-3 py-1 rounded-full">Cách mình đến đây</span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#002D31] leading-tight">
               Từ 2h sáng không ngủ được<br/>đến business chạy khi mình du lịch
             </h2>
           </div>
@@ -261,7 +261,7 @@ export default function Khoa1Page() {
             Mình muốn có business vừa sinh lợi vừa không ngốn cả cuộc sống. Không phải "bận kinh doanh" 14 tiếng mỗi ngày.
           </p>
 
-          <div className="bg-[#FAF7F0] border border-[#DDD8CB] rounded-2xl p-5 space-y-3">
+          <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-5 space-y-3">
             <p className="text-gray-700 text-sm leading-relaxed">
               2h sáng. Mình vẫn đang ngồi viết bài content cho ngày mai. Homestay cần đăng, khóa học cần promote. Một mình xử hết.
             </p>
@@ -274,7 +274,7 @@ export default function Khoa1Page() {
             Mình bắt đầu thử xây từng AI agent cho từng việc cụ thể. Agent viết content theo đúng giọng mình. Agent nghiên cứu thị trường. Agent trả lời câu hỏi khách. Dùng các công cụ Vibe Coding để ráp chúng lại thành hệ thống. Lần đầu kết quả tệ. Mình không bỏ, mình chỉnh quy trình, thử lại. Chỉnh tiếp, làm lại.
           </p>
 
-          <p className="text-[#0D2B1A] text-sm sm:text-base leading-relaxed font-semibold">
+          <p className="text-[#002D31] text-sm sm:text-base leading-relaxed font-semibold">
             Sau 2 năm: tiết kiệm 4-5 tiếng mỗi ngày. Business chạy được cả khi mình đang trên máy bay đi Đà Lạt.
           </p>
 
@@ -283,7 +283,7 @@ export default function Khoa1Page() {
           </p>
 
           <button onClick={open}
-            className="w-full h-14 bg-[#C0390E] hover:bg-[#A83208] text-white font-black rounded-2xl transition-colors text-base flex items-center justify-center gap-2">
+            className="w-full h-14 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-black rounded-2xl transition-colors text-base flex items-center justify-center gap-2">
             Giữ Suất Cho Tôi · 868.686đ
             <ArrowRight size={18} />
           </button>
@@ -291,11 +291,11 @@ export default function Khoa1Page() {
       </section>
 
       {/* [5] HOW IT WORKS */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-block text-xs font-bold text-[#3D6B4A] uppercase tracking-widest bg-[#3D6B4A]/5 border border-[#3D6B4A]/15 px-3 py-1 rounded-full">Bộ 24 AI agent là gì</span>
-            <h2 className="text-2xl font-black text-[#0D2B1A]">1 AI agent = 1 quy trình AI làm việc thay bạn</h2>
+            <span className="inline-block text-xs font-bold text-[#4A605A] uppercase tracking-widest bg-[#4A605A]/5 border border-[#4A605A]/15 px-3 py-1 rounded-full">Bộ 24 AI agent là gì</span>
+            <h2 className="text-2xl font-black text-[#002D31]">1 AI agent = 1 quy trình AI làm việc thay bạn</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             {[
@@ -306,30 +306,30 @@ export default function Khoa1Page() {
             ].map(c => {
               const Icon = c.icon
               return (
-                <div key={c.title} className="bg-white border border-[#DDD8CB] rounded-2xl p-5 space-y-2">
+                <div key={c.title} className="bg-white border border-[#E2DFDA] rounded-2xl p-5 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-[#EAF5EF] flex items-center justify-center flex-shrink-0">
-                      <Icon size={15} className="text-[#3D6B4A]" />
+                    <span className="w-8 h-8 rounded-lg bg-[#EDF2EF] flex items-center justify-center flex-shrink-0">
+                      <Icon size={15} className="text-[#4A605A]" />
                     </span>
-                    <p className="font-bold text-[#0D2B1A] text-sm">{c.title}</p>
+                    <p className="font-bold text-[#002D31] text-sm">{c.title}</p>
                   </div>
                   <p className="text-xs text-gray-500 leading-relaxed">{c.desc}</p>
                 </div>
               )
             })}
           </div>
-          <div className="bg-white border border-[#DDD8CB] rounded-2xl p-5 text-sm text-gray-600 leading-relaxed">
-            <p><strong className="text-[#0D2B1A]">Mình nói thẳng:</strong> AI làm phần nặng (viết, lên ý tưởng, dựng khung). Bạn vẫn cần đọc lại và chỉnh cho đúng business mình, mất 5-15 phút. Cái khác biệt là: thay vì 2 tiếng tự viết, bạn mất 15 phút duyệt.</p>
+          <div className="bg-white border border-[#E2DFDA] rounded-2xl p-5 text-sm text-gray-600 leading-relaxed">
+            <p><strong className="text-[#002D31]">Mình nói thẳng:</strong> AI làm phần nặng (viết, lên ý tưởng, dựng khung). Bạn vẫn cần đọc lại và chỉnh cho đúng business mình, mất 5-15 phút. Cái khác biệt là: thay vì 2 tiếng tự viết, bạn mất 15 phút duyệt.</p>
           </div>
         </div>
       </section>
 
       {/* [6] 24 SKILLS */}
-      <section id="24-skill" className="px-4 py-20 bg-white border-y border-[#DDD8CB]/80">
+      <section id="24-skill" className="px-4 py-20 bg-white border-y border-[#E2DFDA]/80">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-block text-xs font-bold text-[#3D6B4A] uppercase tracking-widest bg-[#3D6B4A]/5 border border-[#3D6B4A]/15 px-3 py-1 rounded-full">24 AI agent trong Khóa 1</span>
-            <h2 className="text-2xl font-black text-[#0D2B1A]">Mỗi skill cho bạn một thứ cầm được</h2>
+            <span className="inline-block text-xs font-bold text-[#4A605A] uppercase tracking-widest bg-[#4A605A]/5 border border-[#4A605A]/15 px-3 py-1 rounded-full">24 AI agent trong Khóa 1</span>
+            <h2 className="text-2xl font-black text-[#002D31]">Mỗi skill cho bạn một thứ cầm được</h2>
             <p className="text-gray-500 text-sm">Mình ghi rõ skill làm được gì và bạn nhận lại gì, không nói chung chung</p>
           </div>
 
@@ -337,24 +337,24 @@ export default function Khoa1Page() {
             {SKILL_GROUPS.map((group, gi) => {
               const items = KHOA1_SKILLS.filter(s => s.group === group)
               return (
-                <div key={group} className="border border-[#DDD8CB] rounded-2xl overflow-hidden bg-white transition-all duration-200 hover:border-[#3D6B4A]/30">
-                  <div className="bg-[#0D2B1A] px-5 py-2.5 flex items-center gap-2">
-                    <span className="text-[#8BC34A] font-black text-xs font-mono">N{gi + 1}</span>
-                    <span className="text-[#F6F0E4] font-bold text-sm">{group}</span>
-                    <span className="text-[#F6F0E4]/40 text-xs ml-auto">{items.length} skill</span>
+                <div key={group} className="border border-[#E2DFDA] rounded-2xl overflow-hidden bg-white transition-all duration-200 hover:border-[#4A605A]/30">
+                  <div className="bg-[#002D31] px-5 py-2.5 flex items-center gap-2">
+                    <span className="text-[#C9A04A] font-black text-xs font-mono">N{gi + 1}</span>
+                    <span className="text-[#FBFAF7] font-bold text-sm">{group}</span>
+                    <span className="text-[#FBFAF7]/40 text-xs ml-auto">{items.length} skill</span>
                   </div>
-                  <div className="divide-y divide-[#EFE9DC]">
+                  <div className="divide-y divide-[#EEEBE6]">
                     {items.map(s => (
                       <div key={s.n} className="px-5 py-3.5 flex items-start gap-3">
-                        <span className="text-xs font-black text-[#C0390E] font-mono flex-shrink-0 w-6 pt-0.5">{s.n}</span>
+                        <span className="text-xs font-black text-[#DC143C] font-mono flex-shrink-0 w-6 pt-0.5">{s.n}</span>
                         <div className="min-w-0">
-                          <p className="font-bold text-[#0D2B1A] text-sm flex items-center gap-2 flex-wrap">
+                          <p className="font-bold text-[#002D31] text-sm flex items-center gap-2 flex-wrap">
                             {s.name}
-                            {s.proven && <span className="text-[10px] bg-[#EAF5EF] text-[#2D7A4F] px-1.5 py-0.5 rounded-full font-semibold">đã chứng minh</span>}
+                            {s.proven && <span className="text-[10px] bg-[#EDF2EF] text-[#1A4335] px-1.5 py-0.5 rounded-full font-semibold">đã chứng minh</span>}
                             {s.inMini && <span className="text-[10px] bg-[#FFF3CD] text-[#856404] px-1.5 py-0.5 rounded-full font-semibold">có trong Mini</span>}
                           </p>
                           <p className="text-xs text-gray-500 mt-1 leading-relaxed">{s.does}</p>
-                          <p className="text-xs text-[#3D6B4A] mt-1"><strong>Bạn nhận:</strong> {s.output}</p>
+                          <p className="text-xs text-[#4A605A] mt-1"><strong>Bạn nhận:</strong> {s.output}</p>
                         </div>
                       </div>
                     ))}
@@ -365,7 +365,7 @@ export default function Khoa1Page() {
           </div>
 
           <button onClick={open}
-            className="w-full h-14 bg-[#C0390E] hover:bg-[#A83208] text-white font-black rounded-2xl transition-colors shadow-lg shadow-[#C0390E]/15 flex items-center justify-center gap-2">
+            className="w-full h-14 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-black rounded-2xl transition-colors shadow-lg shadow-[#DC143C]/15 flex items-center justify-center gap-2">
             Sở Hữu Bộ 24 AI Agent · 868.686đ
             <ArrowRight size={18} />
           </button>
@@ -373,11 +373,11 @@ export default function Khoa1Page() {
       </section>
 
       {/* [6.5] THỬ THÁCH 7 NGÀY */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-block text-xs font-bold text-[#88860B] uppercase tracking-widest bg-[#88860B]/10 border border-[#88860B]/25 px-3 py-1 rounded-full">Bắt đầu thế nào</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#0D2B1A] leading-tight">
+            <span className="inline-block text-xs font-bold text-[#B8882D] uppercase tracking-widest bg-[#B8882D]/10 border border-[#B8882D]/25 px-3 py-1 rounded-full">Bắt đầu thế nào</span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#002D31] leading-tight">
               Thử Thách 7 Ngày · 7 Thành Quả
             </h2>
             <p className="text-gray-500 text-sm max-w-md mx-auto leading-relaxed">
@@ -410,37 +410,37 @@ export default function Khoa1Page() {
                 old: 'Làm xong để trong máy, chần chừ mãi không dám đăng',
                 output: 'Bài đầu tiên lên sóng. Từ nay mỗi đơn thành công, Telegram của bạn "ting" một tiếng' },
             ].map(d => (
-              <div key={d.day} className="flex items-start gap-3 bg-white border border-[#DDD8CB] rounded-2xl px-4 py-3.5">
-                <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-[#0D2B1A] text-[#F6F0E4] font-black text-sm flex items-center justify-center">
+              <div key={d.day} className="flex items-start gap-3 bg-white border border-[#E2DFDA] rounded-2xl px-4 py-3.5">
+                <span className="flex-shrink-0 w-9 h-9 rounded-lg bg-[#002D31] text-[#FBFAF7] font-black text-sm flex items-center justify-center">
                   N{d.day}
                 </span>
                 <div className="min-w-0 space-y-1">
-                  <p className="text-[#0D2B1A] font-bold text-sm">
-                    {d.name} <span className="text-[#88860B] text-xs font-mono ml-1">skill {d.skill}</span>
+                  <p className="text-[#002D31] font-bold text-sm">
+                    {d.name} <span className="text-[#B8882D] text-xs font-mono ml-1">skill {d.skill}</span>
                   </p>
                   <p className="text-gray-400 text-xs leading-relaxed">Cách cũ: {d.old}</p>
-                  <p className="text-[#2D7A4F] text-xs leading-relaxed font-medium">Cuối ngày {d.day}: {d.output}</p>
+                  <p className="text-[#1A4335] text-xs leading-relaxed font-medium">Cuối ngày {d.day}: {d.output}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="bg-[#EAF5EF] border border-[#2D7A4F]/25 rounded-2xl p-5 space-y-2">
-            <p className="text-[#0D2B1A] font-bold text-sm">Hoàn thành thử thách, bạn nhận thêm:</p>
+          <div className="bg-[#EDF2EF] border border-[#1A4335]/25 rounded-2xl p-5 space-y-2">
+            <p className="text-[#002D31] font-bold text-sm">Hoàn thành thử thách, bạn nhận thêm:</p>
             {[
               'Thành quả được đưa lên Tường Thành Quả của khóa (nếu bạn đồng ý chia sẻ)',
               'Được mở tài khoản Cộng Tác Viên: giới thiệu khóa nhận hoa hồng 10-20%',
               'Còn 17 skill nữa để đào sâu theo nhu cầu riêng của bạn, không vội',
             ].map((t, i) => (
               <div key={i} className="flex items-start gap-2">
-                <Check size={13} className="text-[#2D7A4F] mt-0.5 flex-shrink-0" />
+                <Check size={13} className="text-[#1A4335] mt-0.5 flex-shrink-0" />
                 <p className="text-xs text-gray-600 leading-relaxed">{t}</p>
               </div>
             ))}
           </div>
 
           <button onClick={open}
-            className="w-full h-14 bg-[#C0390E] hover:bg-[#A83208] text-white font-black rounded-2xl transition-colors text-base flex items-center justify-center gap-2">
+            className="w-full h-14 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-black rounded-2xl transition-colors text-base flex items-center justify-center gap-2">
             Bắt Đầu Ngày 1 Của Tôi
             <ArrowRight size={18} />
           </button>
@@ -448,16 +448,16 @@ export default function Khoa1Page() {
       </section>
 
       {/* [7] EMOTION — Future Pacing */}
-      <section className="px-4 py-20 bg-white border-y border-[#DDD8CB]/80">
+      <section className="px-4 py-20 bg-white border-y border-[#E2DFDA]/80">
         <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl font-black text-[#0D2B1A] text-center">6 tuần từ bây giờ, thứ Sáu chiều</h2>
+          <h2 className="text-2xl font-black text-[#002D31] text-center">6 tuần từ bây giờ, thứ Sáu chiều</h2>
 
-          <div className="bg-[#FAF7F0] border border-[#DDD8CB] rounded-2xl p-6 space-y-4 text-gray-600 text-sm leading-relaxed">
+          <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-6 space-y-4 text-gray-600 text-sm leading-relaxed">
             <p>3h chiều. Bạn đang uống cà phê. Không vội.</p>
             <p>Điện thoại rung, tiếng "ting" quen thuộc. Mở ra: 2 đơn về lúc bạn đang ngủ tối qua. Chatbot đã trả lời hết câu hỏi, khách tự chốt.</p>
             <p>Lịch content tháng sau đã có 30 bài AI làm sẵn. Bạn chỉ cần duyệt 10 phút sáng nay.</p>
-            <p className="text-[#0D2B1A] font-bold">Business vẫn đang chạy. Bạn không phải làm 1 mình nữa.</p>
-            <p className="text-[#88860B] text-xs font-medium">Không phải viễn tưởng. Đây là lịch của mình và nhiều học viên đang sống.</p>
+            <p className="text-[#002D31] font-bold">Business vẫn đang chạy. Bạn không phải làm 1 mình nữa.</p>
+            <p className="text-[#B8882D] text-xs font-medium">Không phải viễn tưởng. Đây là lịch của mình và nhiều học viên đang sống.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -467,9 +467,9 @@ export default function Khoa1Page() {
               { before: 'Email soạn thủ công',        after: 'Chuỗi 5 email tự chạy theo lịch' },
               { before: 'Landing page: không có',     after: 'Trang bán hàng xong trong 1 buổi' },
             ].map((r, i) => (
-              <div key={i} className="bg-white rounded-2xl border border-[#DDD8CB] p-4">
+              <div key={i} className="bg-white rounded-2xl border border-[#E2DFDA] p-4">
                 <p className="text-xs text-gray-400 line-through leading-snug">{r.before}</p>
-                <p className="text-xs text-[#2D7A4F] font-semibold mt-1.5 leading-snug flex items-start gap-1">
+                <p className="text-xs text-[#1A4335] font-semibold mt-1.5 leading-snug flex items-start gap-1">
                   <Check size={12} className="mt-0.5 flex-shrink-0" /> {r.after}
                 </p>
               </div>
@@ -479,11 +479,11 @@ export default function Khoa1Page() {
       </section>
 
       {/* [8] AUTHORITY */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-block text-xs font-bold text-[#88860B] uppercase tracking-widest bg-[#88860B]/10 border border-[#88860B]/25 px-3 py-1 rounded-full">Tại sao học từ mình</span>
-            <h2 className="text-2xl font-black text-[#0D2B1A]">Không phải thầy giáo. Là người đang làm thật.</h2>
+            <span className="inline-block text-xs font-bold text-[#B8882D] uppercase tracking-widest bg-[#B8882D]/10 border border-[#B8882D]/25 px-3 py-1 rounded-full">Tại sao học từ mình</span>
+            <h2 className="text-2xl font-black text-[#002D31]">Không phải thầy giáo. Là người đang làm thật.</h2>
           </div>
           <div className="space-y-3">
             {[
@@ -494,34 +494,34 @@ export default function Khoa1Page() {
             ].map((a, i) => {
               const Icon = a.icon
               return (
-                <div key={i} className="flex items-start gap-4 bg-white border border-[#DDD8CB] rounded-2xl p-5">
-                  <span className="w-9 h-9 rounded-xl bg-[#EAF5EF] flex items-center justify-center flex-shrink-0">
-                    <Icon size={16} className="text-[#2D7A4F]" />
+                <div key={i} className="flex items-start gap-4 bg-white border border-[#E2DFDA] rounded-2xl p-5">
+                  <span className="w-9 h-9 rounded-xl bg-[#EDF2EF] flex items-center justify-center flex-shrink-0">
+                    <Icon size={16} className="text-[#1A4335]" />
                   </span>
                   <p className="text-gray-600 text-sm leading-relaxed pt-1.5">{a.text}</p>
                 </div>
               )
             })}
           </div>
-          <p className="text-gray-500 text-sm italic leading-relaxed border-t border-[#DDD8CB] pt-4 text-center">
+          <p className="text-gray-500 text-sm italic leading-relaxed border-t border-[#E2DFDA] pt-4 text-center">
             Mình không cần bạn tin mình ngay. Mình chỉ cần bạn thử 14 ngày. Không thấy gì có ích, hoàn 100%.
           </p>
         </div>
       </section>
 
       {/* [9] VALUE STACK + PRICING */}
-      <section className="px-4 py-20 bg-white border-y border-[#DDD8CB]/80">
+      <section className="px-4 py-20 bg-white border-y border-[#E2DFDA]/80">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-2">
-            <span className="inline-block text-xs font-bold text-[#3D6B4A] uppercase tracking-widest bg-[#3D6B4A]/5 border border-[#3D6B4A]/15 px-3 py-1 rounded-full">Đầu tư</span>
-            <h2 className="text-2xl font-black text-[#0D2B1A]">868.686đ, thay vì 25 triệu mỗi tháng thuê người</h2>
+            <span className="inline-block text-xs font-bold text-[#4A605A] uppercase tracking-widest bg-[#4A605A]/5 border border-[#4A605A]/15 px-3 py-1 rounded-full">Đầu tư</span>
+            <h2 className="text-2xl font-black text-[#002D31]">868.686đ, thay vì 25 triệu mỗi tháng thuê người</h2>
           </div>
 
-          <div className="bg-white border-2 border-[#0D2B1A] rounded-3xl overflow-hidden shadow-xl">
-            <div className="bg-[#0D2B1A] px-5 py-3.5">
-              <p className="text-[#F6F0E4] font-bold text-sm">Toàn bộ bạn nhận được</p>
+          <div className="bg-white border-2 border-[#002D31] rounded-3xl overflow-hidden shadow-xl">
+            <div className="bg-[#002D31] px-5 py-3.5">
+              <p className="text-[#FBFAF7] font-bold text-sm">Toàn bộ bạn nhận được</p>
             </div>
-            <div className="divide-y divide-[#DDD8CB]/80">
+            <div className="divide-y divide-[#E2DFDA]/80">
               {[
                 { item:'24 AI agent thực chiến (30-60 phút mỗi agent)', value:'12.000.000đ' },
                 { item:'Skill Landing Page: Trang Bán Hàng AI',          value:'690.000đ' },
@@ -530,37 +530,37 @@ export default function Khoa1Page() {
                 { item:'Tặng: File BRAND_DNA dạy AI viết đúng giọng bạn', value:'199.000đ', bonus: true },
                 { item:'Tặng: Content 30 Ngày Không Cần Cảm Hứng (Notion)', value:'368.686đ', bonus: true },
               ].map((r, i) => (
-                <div key={i} className={`px-5 py-3.5 flex justify-between items-center ${r.bonus ? 'bg-[#EAF5EF]/70' : ''}`}>
-                  <p className={`text-sm flex items-start gap-2 ${r.bonus ? 'font-semibold text-[#2D7A4F]' : 'text-gray-700'}`}>
+                <div key={i} className={`px-5 py-3.5 flex justify-between items-center ${r.bonus ? 'bg-[#EDF2EF]/70' : ''}`}>
+                  <p className={`text-sm flex items-start gap-2 ${r.bonus ? 'font-semibold text-[#1A4335]' : 'text-gray-700'}`}>
                     {r.bonus && <Gift size={14} className="mt-0.5 flex-shrink-0" />}
                     {r.item}
                   </p>
-                  <p className={`text-sm font-bold flex-shrink-0 ml-4 ${r.bonus ? 'text-[#2D7A4F]' : 'text-gray-400 line-through'}`}>{r.value}</p>
+                  <p className={`text-sm font-bold flex-shrink-0 ml-4 ${r.bonus ? 'text-[#1A4335]' : 'text-gray-400 line-through'}`}>{r.value}</p>
                 </div>
               ))}
             </div>
-            <div className="px-5 py-4 bg-[#FAF7F2] flex justify-between items-center border-t border-[#DDD8CB]">
-              <p className="font-bold text-[#0D2B1A]">Tổng giá trị</p>
+            <div className="px-5 py-4 bg-[#F5F3EF] flex justify-between items-center border-t border-[#E2DFDA]">
+              <p className="font-bold text-[#002D31]">Tổng giá trị</p>
               <p className="text-xl font-black text-gray-400 line-through">16.747.686đ</p>
             </div>
-            <div className="px-5 py-5 bg-[#EAF5EF] flex justify-between items-center border-t-2 border-[#0D2B1A]">
+            <div className="px-5 py-5 bg-[#EDF2EF] flex justify-between items-center border-t-2 border-[#002D31]">
               <div>
-                <p className="font-black text-[#0D2B1A]">Học phí</p>
-                <p className="text-xs text-[#3D6B4A]">Đã mua Mini (368.686đ)? Chỉ thêm 500.000đ</p>
+                <p className="font-black text-[#002D31]">Học phí</p>
+                <p className="text-xs text-[#4A605A]">Đã mua Mini (368.686đ)? Chỉ thêm 500.000đ</p>
               </div>
-              <p className="text-3xl font-black text-[#0D2B1A]">868.686đ</p>
+              <p className="text-3xl font-black text-[#002D31]">868.686đ</p>
             </div>
           </div>
 
-          <div className="bg-[#FAF7F0] border border-[#DDD8CB] rounded-2xl p-5 text-sm text-gray-600 leading-relaxed space-y-2">
-            <p><strong className="text-[#0D2B1A]">So sánh thực tế:</strong></p>
+          <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-5 text-sm text-gray-600 leading-relaxed space-y-2">
+            <p><strong className="text-[#002D31]">So sánh thực tế:</strong></p>
             <p>1 nhân viên content tối thiểu 8 triệu mỗi tháng. 1 năm là 96 triệu. Nhân viên nghỉ, tiền mất.</p>
             <p>Khóa 1 là 868.686đ trả 1 lần. 24 AI agent dùng mãi, không bao giờ xin nghỉ.</p>
           </div>
 
           <div className="space-y-3">
             <button onClick={open}
-              className="w-full h-16 bg-[#C0390E] hover:bg-[#A83208] text-white text-lg font-black rounded-2xl transition-colors shadow-xl shadow-[#C0390E]/20 flex items-center justify-center gap-2">
+              className="w-full h-16 bg-[#DC143C] hover:bg-[#B30E2F] text-white text-lg font-black rounded-2xl transition-colors shadow-xl shadow-[#DC143C]/20 flex items-center justify-center gap-2">
               Sở Hữu Ngay Hôm Nay · 868.686đ
               <ArrowRight size={20} />
             </button>
@@ -570,14 +570,14 @@ export default function Khoa1Page() {
       </section>
 
       {/* [10] GUARANTEE */}
-      <section className="bg-[#EAF5EF] border-y border-[#2D7A4F]/20 px-4 py-14">
+      <section className="bg-[#EDF2EF] border-y border-[#1A4335]/20 px-4 py-14">
         <div className="max-w-2xl mx-auto flex items-start gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#2D7A4F] flex items-center justify-center flex-shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-[#1A4335] flex items-center justify-center flex-shrink-0">
             <ShieldCheck size={26} className="text-white" />
           </div>
           <div className="space-y-2">
-            <h3 className="text-xl font-black text-[#0D2B1A]">Bảo Hành Kết Quả 14 Ngày</h3>
-            <p className="text-[#2D7A4F] text-sm font-semibold">Không thấy gì hữu ích, nhắn mình, hoàn 100% trong 24h, không hỏi lý do</p>
+            <h3 className="text-xl font-black text-[#002D31]">Bảo Hành Kết Quả 14 Ngày</h3>
+            <p className="text-[#1A4335] text-sm font-semibold">Không thấy gì hữu ích, nhắn mình, hoàn 100% trong 24h, không hỏi lý do</p>
             <p className="text-sm text-gray-600 leading-relaxed">
               14 ngày đủ để thử ít nhất 5-7 skill đầu và thấy kết quả cụ thể. Nếu không, mình hoàn toàn bộ. Không điều kiện, không thủ tục rườm rà.
             </p>
@@ -586,12 +586,12 @@ export default function Khoa1Page() {
       </section>
 
       {/* [11] IS FOR / NOT FOR */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl font-black text-[#0D2B1A] text-center">Khóa 1 dành cho ai?</h2>
+          <h2 className="text-2xl font-black text-[#002D31] text-center">Khóa 1 dành cho ai?</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-2xl p-5 space-y-3">
-              <p className="font-bold text-[#2D7A4F] text-sm flex items-center gap-2">
+            <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-2xl p-5 space-y-3">
+              <p className="font-bold text-[#1A4335] text-sm flex items-center gap-2">
                 <Check size={15} /> DÀNH CHO:
               </p>
               <div className="space-y-2">
@@ -602,13 +602,13 @@ export default function Khoa1Page() {
                   'Sẵn sàng bỏ 30-60 phút mỗi skill để có công cụ dùng mãi',
                 ].map((t, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <Check size={13} className="text-[#2D7A4F] mt-0.5 flex-shrink-0" />
+                    <Check size={13} className="text-[#1A4335] mt-0.5 flex-shrink-0" />
                     <p className="text-sm text-gray-700 leading-snug">{t}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white border border-[#DDD8CB] rounded-2xl p-5 space-y-3">
+            <div className="bg-white border border-[#E2DFDA] rounded-2xl p-5 space-y-3">
               <p className="font-bold text-gray-400 text-sm flex items-center gap-2">
                 <X size={15} /> KHÔNG PHẢI CHO:
               </p>
@@ -633,90 +633,90 @@ export default function Khoa1Page() {
       </section>
 
       {/* [12] FAQ */}
-      <section className="bg-white border-y border-[#DDD8CB]/80 px-4 py-20">
+      <section className="bg-white border-y border-[#E2DFDA]/80 px-4 py-20">
         <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl font-black text-[#0D2B1A] text-center">Câu hỏi thường gặp</h2>
+          <h2 className="text-2xl font-black text-[#002D31] text-center">Câu hỏi thường gặp</h2>
           <div className="space-y-2">
             {FAQS.map((f, i) => <AccordionItem key={i} q={f.q} a={f.a} />)}
           </div>
           <p className="text-center text-sm text-gray-400">
             Câu hỏi khác? Nhắn Telegram{' '}
-            <a href="https://t.me/KentHoang" className="text-[#3D6B4A] underline font-medium">@KentHoang</a>
+            <a href="https://t.me/KentHoang" className="text-[#4A605A] underline font-medium">@KentHoang</a>
           </p>
         </div>
       </section>
 
       {/* [13] TESTIMONIAL + FINAL CTA */}
-      <section className="px-4 py-20 bg-[#FAF7F0]">
+      <section className="px-4 py-20 bg-[#F5F3EF]">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="text-center space-y-1">
-            <span className="inline-block text-xs font-bold text-[#3D6B4A] uppercase tracking-widest bg-[#3D6B4A]/5 border border-[#3D6B4A]/15 px-3 py-1 rounded-full">Nói thật với bạn</span>
-            <h2 className="text-2xl font-black text-[#0D2B1A]">Khóa còn mới. Mình chưa có lời chứng thực, và mình không bịa.</h2>
+            <span className="inline-block text-xs font-bold text-[#4A605A] uppercase tracking-widest bg-[#4A605A]/5 border border-[#4A605A]/15 px-3 py-1 rounded-full">Nói thật với bạn</span>
+            <h2 className="text-2xl font-black text-[#002D31]">Khóa còn mới. Mình chưa có lời chứng thực, và mình không bịa.</h2>
           </div>
 
           <div className="space-y-3">
-            <div className="bg-white border border-[#DDD8CB] rounded-2xl p-5 space-y-2">
-              <p className="text-xs text-[#88860B] font-bold uppercase tracking-wider">Đang chạy thật</p>
+            <div className="bg-white border border-[#E2DFDA] rounded-2xl p-5 space-y-2">
+              <p className="text-xs text-[#B8882D] font-bold uppercase tracking-wider">Đang chạy thật</p>
               <p className="text-sm text-gray-700 leading-relaxed italic">24 AI agent này mình dùng mỗi ngày để vận hành homestay, khóa học và tư vấn, một mình. Bạn học đúng thứ đang chạy, không phải bản làm ra để dạy.</p>
-              <p className="text-xs font-bold text-[#0D2B1A]">Dũng Hoàng</p>
+              <p className="text-xs font-bold text-[#002D31]">Dũng Hoàng</p>
             </div>
-            <div className="bg-white border border-[#DDD8CB] rounded-2xl p-5 space-y-2">
-              <p className="text-xs text-[#3D6B4A] font-bold uppercase tracking-wider">Không hợp thì hoàn tiền</p>
+            <div className="bg-white border border-[#E2DFDA] rounded-2xl p-5 space-y-2">
+              <p className="text-xs text-[#4A605A] font-bold uppercase tracking-wider">Không hợp thì hoàn tiền</p>
               <p className="text-sm text-gray-700 leading-relaxed italic">Làm theo mà thấy không hợp với business của bạn, nhắn mình trong 14 ngày đầu. Mình hoàn 100%, không hỏi vặn.</p>
-              <p className="text-xs font-bold text-[#0D2B1A]">Bảo hành 14 ngày</p>
+              <p className="text-xs font-bold text-[#002D31]">Bảo hành 14 ngày</p>
             </div>
-            <div className="bg-white border border-[#DDD8CB] rounded-2xl p-5 space-y-2">
-              <p className="text-xs text-[#C0390E] font-bold uppercase tracking-wider">Lời chứng thực thật sẽ lên ở đây</p>
+            <div className="bg-white border border-[#E2DFDA] rounded-2xl p-5 space-y-2">
+              <p className="text-xs text-[#DC143C] font-bold uppercase tracking-wider">Lời chứng thực thật sẽ lên ở đây</p>
               <p className="text-sm text-gray-700 leading-relaxed italic">Khi những học viên đầu tiên đồng ý chia sẻ kết quả, mình sẽ đăng kèm tên thật. Không ẩn danh, không phóng đại.</p>
-              <p className="text-xs font-bold text-[#0D2B1A]">Cam kết của mình</p>
+              <p className="text-xs font-bold text-[#002D31]">Cam kết của mình</p>
             </div>
           </div>
 
           <div className="space-y-4 text-center pt-4">
-            <h2 className="text-xl sm:text-2xl font-black text-[#0D2B1A] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#002D31] leading-tight">
               Người kinh doanh thông minh không đợi điều kiện hoàn hảo.<br/>
-              <span className="text-[#C0390E]">Họ bắt đầu với thứ có trong tay hôm nay.</span>
+              <span className="text-[#DC143C]">Họ bắt đầu với thứ có trong tay hôm nay.</span>
             </h2>
             <button onClick={open}
-              className="w-full h-16 bg-[#C0390E] hover:bg-[#A83208] active:scale-[0.98] text-white text-base font-black rounded-2xl transition-all duration-200 shadow-xl shadow-[#C0390E]/25 flex items-center justify-center gap-2">
+              className="w-full h-16 bg-[#DC143C] hover:bg-[#B30E2F] active:scale-[0.98] text-white text-base font-black rounded-2xl transition-all duration-200 shadow-xl shadow-[#DC143C]/25 flex items-center justify-center gap-2">
               Xây Đội AI Của Tôi Hôm Nay
               <ArrowRight size={19} />
             </button>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-400 font-semibold">
-              <span className="flex items-center gap-1"><Check size={12} className="text-[#2D7A4F]" /> 24 AI agent thực chiến</span>
-              <span className="flex items-center gap-1"><Check size={12} className="text-[#2D7A4F]" /> Hoàn tiền 14 ngày</span>
-              <span className="flex items-center gap-1"><Check size={12} className="text-[#2D7A4F]" /> Nâng lên Khóa 2 bất kỳ lúc nào</span>
+              <span className="flex items-center gap-1"><Check size={12} className="text-[#1A4335]" /> 24 AI agent thực chiến</span>
+              <span className="flex items-center gap-1"><Check size={12} className="text-[#1A4335]" /> Hoàn tiền 14 ngày</span>
+              <span className="flex items-center gap-1"><Check size={12} className="text-[#1A4335]" /> Nâng lên Khóa 2 bất kỳ lúc nào</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* [14] FOOTER */}
-      <footer className="bg-[#0D2B1A] px-4 py-8">
+      <footer className="bg-[#002D31] px-4 py-8">
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <p className="text-[#F6F0E4] font-black font-mono">DungHoang.com</p>
-          <p className="text-[#F6F0E4]/40 text-xs">
+          <p className="text-[#FBFAF7] font-black font-mono">DungHoang.com</p>
+          <p className="text-[#FBFAF7]/40 text-xs">
             © 2026 Dũng Hoàng · Telegram{' '}
-            <a href="https://t.me/KentHoang" className="underline hover:text-[#F6F0E4]/70">@KentHoang</a>
+            <a href="https://t.me/KentHoang" className="underline hover:text-[#FBFAF7]/70">@KentHoang</a>
             {' '}· Zalo 0938725413
           </p>
-          <div className="flex justify-center gap-4 text-xs text-[#F6F0E4]/30">
-            <a href="/portal" className="hover:text-[#F6F0E4]/60">Khu học</a>
-            <a href="/coaching" className="hover:text-[#F6F0E4]/60">Khóa 2</a>
-            <a href="/tin-tuc" className="hover:text-[#F6F0E4]/60">Tin tức</a>
+          <div className="flex justify-center gap-4 text-xs text-[#FBFAF7]/30">
+            <a href="/portal" className="hover:text-[#FBFAF7]/60">Khu học</a>
+            <a href="/coaching" className="hover:text-[#FBFAF7]/60">Khóa 2</a>
+            <a href="/tin-tuc" className="hover:text-[#FBFAF7]/60">Tin tức</a>
           </div>
         </div>
       </footer>
 
       {/* Sticky bottom bar */}
       {showSticky && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#0D2B1A]/95 backdrop-blur-md border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl animate-slide-up">
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#002D31]/95 backdrop-blur-md border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl animate-slide-up">
           <div className="min-w-0">
-            <p className="text-[#F6F0E4] font-bold text-sm truncate">Khóa 1 Bản Tự Lập · 868.686đ</p>
-            <p className="text-[#C8D5C9]/60 text-xs truncate">24 AI agent · Bảo hành 14 ngày</p>
+            <p className="text-[#FBFAF7] font-bold text-sm truncate">Khóa 1 Bản Tự Lập · 868.686đ</p>
+            <p className="text-[#B9C9C6]/60 text-xs truncate">24 AI agent · Bảo hành 14 ngày</p>
           </div>
           <button onClick={open}
-            className="flex-shrink-0 bg-[#C0390E] hover:bg-[#A83208] text-white font-bold px-5 h-11 rounded-xl text-sm transition-all">
+            className="flex-shrink-0 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-bold px-5 h-11 rounded-xl text-sm transition-all">
             Giữ Suất →
           </button>
         </div>

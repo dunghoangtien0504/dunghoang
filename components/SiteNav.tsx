@@ -26,15 +26,15 @@ export default function SiteNav() {
   }, [])
 
   return (
-    <header className="border-b border-[#DDD8CB] bg-[#F6F0E4]/90 backdrop-blur-sm sticky top-0 z-50">
+    <header className="border-b border-[#E2DFDA] bg-[#FBFAF7]/90 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-[#0D2B1A] flex items-center justify-center">
-            <span className="text-[#F6F0E4] font-bold text-sm font-mono">DH</span>
+          <div className="w-8 h-8 rounded-lg bg-[#002D31] flex items-center justify-center">
+            <span className="text-[#FBFAF7] font-bold text-sm font-mono">DH</span>
           </div>
-          <span className="font-bold text-[#0D2B1A] text-sm">DungHoang.com</span>
+          <span className="font-bold text-[#002D31] text-sm">DungHoang.com</span>
         </Link>
 
         {/* Nav links */}
@@ -43,29 +43,29 @@ export default function SiteNav() {
           <div ref={dropRef} className="relative">
             <button
               onClick={() => setOpen(o => !o)}
-              className="flex items-center gap-1 text-sm text-[#3D6B4A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EAF5EF] hover:text-[#0D2B1A] transition-colors"
+              className="flex items-center gap-1 text-sm text-[#4A605A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EDF2EF] hover:text-[#002D31] transition-colors"
             >
               Khóa học
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
             </button>
 
             {open && (
-              <div className="absolute top-full left-0 mt-1.5 bg-white border border-[#DDD8CB] rounded-xl shadow-lg py-1.5 min-w-[280px] z-50">
+              <div className="absolute top-full left-0 mt-1.5 bg-white border border-[#E2DFDA] rounded-xl shadow-lg py-1.5 min-w-[280px] z-50">
                 {COURSES.map((c, i) => (
                   <Link
                     key={c.href}
                     href={c.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between px-4 py-2.5 hover:bg-[#F6F0E4] transition-colors group ${
-                      c.href === '/hoi-dong-co-van' ? 'border-t border-b border-[#DDD8CB] my-1 bg-[#FDFBF7]' : ''
+                    className={`flex items-center justify-between px-4 py-2.5 hover:bg-[#FBFAF7] transition-colors group ${
+                      c.href === '/hoi-dong-co-van' ? 'border-t border-b border-[#E2DFDA] my-1 bg-[#F7F5F1]' : ''
                     }`}
                   >
-                    <span className={`text-sm font-medium group-hover:text-[#0D2B1A] ${
-                      c.href === '/hoi-dong-co-van' ? 'text-[#88860B] font-semibold' : 'text-[#0D2B1A]'
+                    <span className={`text-sm font-medium group-hover:text-[#002D31] ${
+                      c.href === '/hoi-dong-co-van' ? 'text-[#B8882D] font-semibold' : 'text-[#002D31]'
                     }`}>
                       {c.name}
                     </span>
-                    <span className="text-xs text-[#7A8C7E] font-mono ml-4 flex-shrink-0">{c.price}</span>
+                    <span className="text-xs text-[#6B6B6B] font-mono ml-4 flex-shrink-0">{c.price}</span>
                   </Link>
                 ))}
               </div>
@@ -73,7 +73,7 @@ export default function SiteNav() {
           </div>
 
           <Link href="/tin-tuc"
-            className="text-sm text-[#3D6B4A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EAF5EF] hover:text-[#0D2B1A] transition-colors">
+            className="text-sm text-[#4A605A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EDF2EF] hover:text-[#002D31] transition-colors">
             Tin tức
           </Link>
         </nav>
@@ -81,12 +81,12 @@ export default function SiteNav() {
         {/* Right CTAs */}
         <div className="flex items-center gap-2">
           <Link href="/24-ai-agent"
-            className="inline-flex text-xs sm:text-sm font-semibold text-white bg-[#C0390E] hover:bg-[#A0300B] active:scale-[0.97] px-2.5 sm:px-3 py-1.5 rounded-lg transition-all">
+            className="inline-flex text-xs sm:text-sm font-semibold text-white bg-[#DC143C] hover:bg-[#B30E2F] active:scale-[0.97] px-2.5 sm:px-3 py-1.5 rounded-lg transition-all">
             <span className="hidden sm:inline">Xem khóa học</span>
             <span className="sm:hidden">Khóa học</span>
           </Link>
           <Link href="/portal"
-            className="hidden sm:block text-sm text-[#7A8C7E] hover:text-[#3D6B4A] transition-colors px-2 py-1.5">
+            className="hidden sm:block text-sm text-[#6B6B6B] hover:text-[#4A605A] transition-colors px-2 py-1.5">
             Đăng nhập
           </Link>
         </div>

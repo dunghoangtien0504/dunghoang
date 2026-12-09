@@ -19,7 +19,7 @@ const STEP_DETAILS: Record<number, StepDetail> = {
   1: {
     title: "Bước 1: Boss giao mục tiêu",
     desc: "Người dùng (Boss) chỉ cần tạo 1 ticket mới trên Paperclip. Ví dụ: 'Ra mắt khóa học Landing Page Wepower V4 trong tháng 7/2026, mục tiêu doanh thu 200tr'. Không cần thao tác phức tạp.",
-    icon: <Users className="w-8 h-8 text-[#C0390E]" />,
+    icon: <Users className="w-8 h-8 text-[#DC143C]" />,
     callout: "Hệ thống Ticket của Paperclip lưu trữ và bảo toàn mục tiêu gốc xuyên suốt toàn bộ vòng đời chiến dịch."
   },
   2: {

@@ -2,6 +2,13 @@
 
 Mục mới ở trên cùng. Repo công khai: không ghi thông tin khách hay giá trị bí mật.
 
+## 2026-12-09 — Đổi giao diện: font mới không lên, màu gắn cứng khắp nơi
+- **Hiện tượng:** (1) sau khi thêm `font-serif` (Playfair) vào `tailwind.config.ts`, chữ nghiêng vẫn hiện font serif mặc định; (2) chỉ sửa token trong config thì gần như không đổi gì trên trang.
+- **Nguyên nhân gốc:** (1) `next dev` đang chạy không nạp lại thay đổi `fontFamily` trong config; (2) 53 file trong `app/` và `components/` gắn cứng mã màu dạng `bg-[#0D2B1A]` (khoảng 2.100 chỗ), không đi qua token.
+- **Đã sửa:** khởi động lại dev server, xóa `.next/cache`; đổi màu bằng script ánh xạ màu cũ sang màu mới trên toàn bộ `app/`, `components/` và config (kể cả `rgba(...)`).
+- **Luật:** sửa `tailwind.config.ts` xong thì khởi động lại dev server rồi mới kiểm tra. Muốn đổi bảng màu thì đổi bằng bảng ánh xạ trên toàn mã nguồn, không chỉ sửa token. Code mới nên dùng token (`brand-*`) thay vì gắn cứng mã màu.
+- **Kiểm tra lại:** đọc `getComputedStyle` của tiêu đề trên trang thật (font + màu); `grep -rE '#0D2B1A|#C0390E' app components` không còn kết quả.
+
 ## 2026-11-26 — Lệnh gửi thư và lệnh rà soát bị chặn quyền
 - **Hiện tượng:** lệnh gửi thư bù bị chế độ tự động chặn; một lệnh rà soát bị bộ lọc riêng tư chặn.
 - **Nguyên nhân gốc:** Claude hiểu câu duyệt ngắn, chưa rõ ý là đồng ý gửi thư; lệnh rà soát đọc địa chỉ email tài khoản chung với lệnh gọi mạng.

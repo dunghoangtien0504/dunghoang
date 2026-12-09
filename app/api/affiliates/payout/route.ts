@@ -71,20 +71,20 @@ export async function POST(req: NextRequest) {
       to:      aff.email,
       subject: `Yêu cầu rút tiền ${gross.toLocaleString('vi-VN')}đ đã gửi — DungHoang.com`,
       html: `
-        <div style="font-family:-apple-system,sans-serif;max-width:540px;margin:0 auto;color:#0D2B1A;background:#F6F0E4;padding:32px 16px;">
-          <div style="background:#0D2B1A;border-radius:16px;padding:20px 24px;margin-bottom:24px;">
-            <span style="color:#F6F0E4;font-weight:900;font-size:14px;font-family:monospace;">DH · Cộng Tác Viên</span>
+        <div style="font-family:-apple-system,sans-serif;max-width:540px;margin:0 auto;color:#002D31;background:#FBFAF7;padding:32px 16px;">
+          <div style="background:#002D31;border-radius:16px;padding:20px 24px;margin-bottom:24px;">
+            <span style="color:#FBFAF7;font-weight:900;font-size:14px;font-family:monospace;">DH · Cộng Tác Viên</span>
           </div>
-          <div style="background:#fff;border-radius:16px;padding:28px;border:1px solid #DDD8CB;">
+          <div style="background:#fff;border-radius:16px;padding:28px;border:1px solid #E2DFDA;">
             <p style="margin:0 0 12px;">Chào ${escapeHtml(aff.name)},</p>
             <p style="margin:0 0 16px;">Mình nhận được yêu cầu rút tiền của bạn rồi. Chi tiết:</p>
             <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px;">
-              <tr style="border-bottom:1px solid #EEE;"><td style="padding:8px 0;color:#7A8C7E;">Hoa hồng gộp</td><td style="padding:8px 0;text-align:right;font-weight:600;">${gross.toLocaleString('vi-VN')}đ</td></tr>
-              ${taxable ? `<tr style="border-bottom:1px solid #EEE;"><td style="padding:8px 0;color:#7A8C7E;">Thuế TNCN 10%</td><td style="padding:8px 0;text-align:right;color:#C0390E;">-${tax.toLocaleString('vi-VN')}đ</td></tr>` : ''}
+              <tr style="border-bottom:1px solid #EEE;"><td style="padding:8px 0;color:#6B6B6B;">Hoa hồng gộp</td><td style="padding:8px 0;text-align:right;font-weight:600;">${gross.toLocaleString('vi-VN')}đ</td></tr>
+              ${taxable ? `<tr style="border-bottom:1px solid #EEE;"><td style="padding:8px 0;color:#6B6B6B;">Thuế TNCN 10%</td><td style="padding:8px 0;text-align:right;color:#DC143C;">-${tax.toLocaleString('vi-VN')}đ</td></tr>` : ''}
               <tr><td style="padding:8px 0;font-weight:700;">Thực nhận</td><td style="padding:8px 0;text-align:right;font-weight:700;font-size:16px;">${net.toLocaleString('vi-VN')}đ</td></tr>
             </table>
-            <p style="margin:0 0 4px;font-size:13px;color:#7A8C7E;">Chuyển vào: <strong>${escapeHtml(bank_name.trim())}</strong> — <strong>${escapeHtml(bank_account.trim())}</strong></p>
-            <p style="margin:16px 0 0;font-size:13px;color:#7A8C7E;">Mình sẽ xử lý trong 3-5 ngày làm việc. Câu hỏi gì nhắn <a href="https://t.me/KentHoang" style="color:#3D6B4A;">@KentHoang</a>.</p>
+            <p style="margin:0 0 4px;font-size:13px;color:#6B6B6B;">Chuyển vào: <strong>${escapeHtml(bank_name.trim())}</strong> — <strong>${escapeHtml(bank_account.trim())}</strong></p>
+            <p style="margin:16px 0 0;font-size:13px;color:#6B6B6B;">Mình sẽ xử lý trong 3-5 ngày làm việc. Câu hỏi gì nhắn <a href="https://t.me/KentHoang" style="color:#4A605A;">@KentHoang</a>.</p>
           </div>
         </div>
       `,

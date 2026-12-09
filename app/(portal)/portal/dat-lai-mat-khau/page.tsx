@@ -46,12 +46,12 @@ export default function DatLaiMatKhauPage() {
 
   if (!hasSession) {
     return (
-      <div className="min-h-screen bg-[#f5f5f0] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#F3F1ED] flex items-center justify-center p-4">
         <div className="w-full max-w-md text-center space-y-4">
           <p className="text-gray-500 text-sm">Đang xác minh link...</p>
           <p className="text-gray-400 text-xs">
             Nếu trang không tải được,{' '}
-            <Link href="/portal/quen-mat-khau" className="text-[#1D9E75] hover:underline">gửi lại link mới</Link>.
+            <Link href="/portal/quen-mat-khau" className="text-[#1A4335] hover:underline">gửi lại link mới</Link>.
           </p>
         </div>
       </div>
@@ -59,12 +59,12 @@ export default function DatLaiMatKhauPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F3F1ED] flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-6">
 
         <div className="text-center">
           <p className="text-xs tracking-widest text-gray-400 uppercase mb-2">DungHoang.com</p>
-          <h1 className="text-2xl font-bold text-[#0d2b1a]">Đặt mật khẩu mới</h1>
+          <h1 className="text-2xl font-bold text-[#002D31]">Đặt mật khẩu mới</h1>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
@@ -75,7 +75,7 @@ export default function DatLaiMatKhauPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="font-bold text-[#0d2b1a]">Đổi mật khẩu thành công!</h2>
+              <h2 className="font-bold text-[#002D31]">Đổi mật khẩu thành công!</h2>
               <p className="text-gray-500 text-sm">Đang chuyển về khu học...</p>
             </div>
           ) : (
@@ -84,17 +84,17 @@ export default function DatLaiMatKhauPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">Mật khẩu mới</label>
                 <input type="password" value={password} onChange={e => setPassword(e.target.value)}
                   placeholder="Ít nhất 8 ký tự" required minLength={8}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/30" />
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A4335]/30" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">Nhập lại mật khẩu</label>
                 <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)}
                   placeholder="Nhập lại cho chắc" required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/30" />
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A4335]/30" />
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
               <button type="submit" disabled={loading || !password || !confirm}
-                className="w-full bg-[#0d2b1a] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#1D9E75] transition-colors disabled:opacity-50">
+                className="w-full bg-[#002D31] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#1A4335] transition-colors disabled:opacity-50">
                 {loading ? 'Đang lưu...' : 'Đặt mật khẩu mới'}
               </button>
             </form>

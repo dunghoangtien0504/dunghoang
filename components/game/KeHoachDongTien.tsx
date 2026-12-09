@@ -193,14 +193,14 @@ export default function KeHoachDongTien() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFDF8] font-semibold text-text-secondary hover:bg-surface-3"
+          className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFFFF] font-semibold text-text-secondary hover:bg-surface-3"
         >
           <Printer aria-hidden strokeWidth={2} className="h-4 w-4" />
           In hoặc lưu thành PDF
         </button>
         <Link
           href="/thoat-kiep-lam-thue"
-          className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFDF8] font-semibold text-text-secondary hover:bg-surface-3"
+          className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFFFF] font-semibold text-text-secondary hover:bg-surface-3"
         >
           <ArrowLeft aria-hidden strokeWidth={2} className="h-4 w-4" />
           Chơi lại game

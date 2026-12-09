@@ -48,7 +48,7 @@ export default function NganHang({
         role="dialog"
         aria-modal="true"
         aria-labelledby="tieu-de-ngan-hang"
-        className="tkl-lat tkl-chong-the relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-[#FFFDF8] shadow-card-lg sm:max-w-lg sm:rounded-2xl"
+        className="tkl-lat tkl-chong-the relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-[#FFFFFF] shadow-card-lg sm:max-w-lg sm:rounded-2xl"
       >
         {/* Đầu thẻ */}
         <div className="flex items-center gap-2.5 border-b-2 border-[#1D6FA4] bg-[#E6EFF6] px-5 py-3 text-[#14507A]">
@@ -124,7 +124,7 @@ export default function NganHang({
                   <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">{sp.moTa}</p>
 
                   {bang ? (
-                    <p className="mt-2 flex gap-2 rounded-lg border border-warning/25 bg-warning-light px-2.5 py-2 text-[13px] leading-relaxed text-[#5F5D08]">
+                    <p className="mt-2 flex gap-2 rounded-lg border border-warning/25 bg-warning-light px-2.5 py-2 text-[13px] leading-relaxed text-[#8A6620]">
                       <CircleAlert aria-hidden strokeWidth={2} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       <span>{hm.lyDoTuChoi}</span>
                     </p>

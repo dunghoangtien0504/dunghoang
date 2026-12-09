@@ -28,7 +28,7 @@ export default function BanCo({
 
   return (
     <div
-      className="tkl-ban3d tkl-giay relative rounded-2xl border border-[#E2DCCC] p-2 shadow-card-lg sm:p-3"
+      className="tkl-ban3d tkl-giay relative rounded-2xl border border-[#E2DFDA] p-2 shadow-card-lg sm:p-3"
       role="group"
       aria-label="Bàn cờ Thoát Kiếp Làm Thuê"
     >
@@ -55,7 +55,7 @@ export default function BanCo({
                 gridColumn: col,
                 background: sac.nen,
                 color: sac.muc,
-                borderColor: dangDung ? sac.vien : '#E2DCCC',
+                borderColor: dangDung ? sac.vien : '#E2DFDA',
               }}
               className={`tkl-o3d relative flex flex-col items-center justify-center rounded-xl border p-0.5 text-center ${
                 dangDung ? 'tkl-o-cao z-10' : ''

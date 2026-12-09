@@ -90,11 +90,11 @@ export async function POST(req: NextRequest) {
         to:      email,
         subject: `[DungHoang.com] Đơn ${orderCode} — còn thiếu ${formatVND(shortfall)}`,
         html: `
-          <div style="font-family:sans-serif;max-width:540px;margin:0 auto;color:#0D2B1A">
+          <div style="font-family:sans-serif;max-width:540px;margin:0 auto;color:#002D31">
             <p>Bạn ơi,</p>
             <p>Mình nhận được chuyển khoản <strong>${formatVND(received)}</strong> cho đơn hàng <strong>${orderCode}</strong> rồi.</p>
             <p>Nhưng đơn của bạn là <strong>${order.course_name}</strong> — ${formatVND(expected)}.</p>
-            <p>Còn thiếu <strong style="color:#C0390E">${formatVND(shortfall)}</strong> nữa bạn nhé.</p>
+            <p>Còn thiếu <strong style="color:#DC143C">${formatVND(shortfall)}</strong> nữa bạn nhé.</p>
             <p>Bạn chuyển thêm đúng số tiền còn thiếu, với cùng nội dung chuyển khoản <strong>${orderCode}</strong> là mình kích hoạt ngay.</p>
             <p>Hoặc liên hệ mình qua Telegram <a href="https://t.me/KentHoang">@KentHoang</a> để được hỗ trợ nhanh hơn nhé.</p>
             <p>Cảm ơn bạn,<br/>Dũng Hoàng</p>

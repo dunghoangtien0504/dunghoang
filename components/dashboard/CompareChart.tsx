@@ -51,9 +51,9 @@ export default function CompareChart({ data }: { data?: CompareDay[] | null }) {
       </div>
       <ResponsiveContainer width="100%" height={230}>
         <LineChart data={chartData} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-          <XAxis dataKey="day" tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
-          <YAxis tickFormatter={fmtM} tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+          <XAxis dataKey="day" tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <YAxis tickFormatter={fmtM} tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
           <Tooltip content={<CustomTooltip />} />
           <Legend
             formatter={(v) => (
@@ -63,8 +63,8 @@ export default function CompareChart({ data }: { data?: CompareDay[] | null }) {
             )}
             wrapperStyle={{ paddingTop: '10px' }}
           />
-          <Line type="monotone" dataKey="current"  stroke="#C0390E" strokeWidth={2.5} dot={false} activeDot={{ r: 5, fill: '#C0390E' }} />
-          <Line type="monotone" dataKey="previous" stroke="#88860B" strokeWidth={1.5} strokeDasharray="5 4" dot={false} activeDot={{ r: 4, fill: '#88860B' }} />
+          <Line type="monotone" dataKey="current"  stroke="#DC143C" strokeWidth={2.5} dot={false} activeDot={{ r: 5, fill: '#DC143C' }} />
+          <Line type="monotone" dataKey="previous" stroke="#B8882D" strokeWidth={1.5} strokeDasharray="5 4" dot={false} activeDot={{ r: 4, fill: '#B8882D' }} />
         </LineChart>
       </ResponsiveContainer>
     </div>

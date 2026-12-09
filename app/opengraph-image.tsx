@@ -16,7 +16,7 @@ export default function OgImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
-          background: 'linear-gradient(135deg, #0D2B1A 0%, #1a4a2e 50%, #0D2B1A 100%)',
+          background: 'linear-gradient(135deg, #002D31 0%, #1A4335 50%, #002D31 100%)',
           fontFamily: 'system-ui, sans-serif',
           position: 'relative',
           overflow: 'hidden',
@@ -31,7 +31,7 @@ export default function OgImage() {
             right: 0,
             bottom: 0,
             opacity: 0.05,
-            backgroundImage: 'radial-gradient(circle, #F6F0E4 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, #FBFAF7 1px, transparent 1px)',
             backgroundSize: '30px 30px',
             display: 'flex',
           }}
@@ -45,7 +45,7 @@ export default function OgImage() {
             left: 0,
             right: 0,
             height: '6px',
-            background: '#C0390E',
+            background: '#DC143C',
             display: 'flex',
           }}
         />
@@ -59,7 +59,7 @@ export default function OgImage() {
             width: '80px',
             height: '80px',
             borderRadius: '20px',
-            background: '#F6F0E4',
+            background: '#FBFAF7',
             marginBottom: '32px',
             boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
           }}
@@ -68,7 +68,7 @@ export default function OgImage() {
             style={{
               fontSize: '36px',
               fontWeight: 900,
-              color: '#0D2B1A',
+              color: '#002D31',
               letterSpacing: '-1px',
             }}
           >
@@ -89,7 +89,7 @@ export default function OgImage() {
             style={{
               fontSize: '64px',
               fontWeight: 900,
-              color: '#F6F0E4',
+              color: '#FBFAF7',
               lineHeight: 1.1,
               letterSpacing: '-2px',
             }}
@@ -100,7 +100,7 @@ export default function OgImage() {
             style={{
               fontSize: '48px',
               fontWeight: 700,
-              color: '#88860B',
+              color: '#B8882D',
               lineHeight: 1.1,
             }}
           >
@@ -112,7 +112,7 @@ export default function OgImage() {
         <p
           style={{
             fontSize: '22px',
-            color: '#C8D5C9',
+            color: '#B9C9C6',
             marginTop: '24px',
             maxWidth: '700px',
             textAlign: 'center',
@@ -144,10 +144,10 @@ export default function OgImage() {
                 gap: '4px',
               }}
             >
-              <span style={{ fontSize: '28px', fontWeight: 800, color: '#F6F0E4' }}>
+              <span style={{ fontSize: '28px', fontWeight: 800, color: '#FBFAF7' }}>
                 {s.num}
               </span>
-              <span style={{ fontSize: '14px', color: '#7A8C7E' }}>{s.label}</span>
+              <span style={{ fontSize: '14px', color: '#6B6B6B' }}>{s.label}</span>
             </div>
           ))}
         </div>
@@ -162,7 +162,7 @@ export default function OgImage() {
             gap: '8px',
           }}
         >
-          <span style={{ fontSize: '16px', color: '#7A8C7E' }}>dunghoang.com</span>
+          <span style={{ fontSize: '16px', color: '#6B6B6B' }}>dunghoang.com</span>
         </div>
       </div>
     ),

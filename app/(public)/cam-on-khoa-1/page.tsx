@@ -44,9 +44,9 @@ function CountdownTimer() {
 
   if (remaining.expired) {
     return (
-      <div className="text-center text-sm text-[#7A8C7E] bg-[#FAF7F2] border border-[#DDD8CB] rounded-xl px-4 py-3">
+      <div className="text-center text-sm text-[#6B6B6B] bg-[#F5F3EF] border border-[#E2DFDA] rounded-xl px-4 py-3">
         Ưu đãi rollover đã hết hạn. Nhắn{' '}
-        <a href="https://t.me/KentHoang" className="text-[#3D6B4A] underline">@KentHoang</a>{' '}
+        <a href="https://t.me/KentHoang" className="text-[#4A605A] underline">@KentHoang</a>{' '}
         nếu bạn vẫn muốn nâng cấp.
       </div>
     )
@@ -60,11 +60,11 @@ function CountdownTimer() {
         { val: remaining.s, label: 'giây' },
       ].map(({ val, label }, i) => (
         <div key={i} className="flex items-center gap-2">
-          <div className="bg-[#0D2B1A] text-[#F6F0E4] rounded-xl px-3 py-2 text-center min-w-[52px]">
+          <div className="bg-[#002D31] text-[#FBFAF7] rounded-xl px-3 py-2 text-center min-w-[52px]">
             <div className="text-2xl font-bold font-mono leading-none">{pad(val)}</div>
-            <div className="text-[10px] text-[#88860B] mt-0.5">{label}</div>
+            <div className="text-[10px] text-[#B8882D] mt-0.5">{label}</div>
           </div>
-          {i < 2 && <span className="text-[#0D2B1A] font-bold text-xl">:</span>}
+          {i < 2 && <span className="text-[#002D31] font-bold text-xl">:</span>}
         </div>
       ))}
     </div>
@@ -87,7 +87,7 @@ export default function CamOnKhoa1Page() {
   const extraNeeded = (3868686 - 868686).toLocaleString('vi-VN') // 3.000.000
 
   return (
-    <div className="min-h-dvh bg-[#F6F0E4] font-sans">
+    <div className="min-h-dvh bg-[#FBFAF7] font-sans">
 
       <CheckoutModal
         productId="khoa2_2768"
@@ -103,14 +103,14 @@ export default function CamOnKhoa1Page() {
 
         {/* ── Xác nhận mua thành công ────────────────────────────── */}
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 bg-[#EAF5EF] rounded-2xl flex items-center justify-center mx-auto">
-            <CheckCircle className="w-8 h-8 text-[#2D7A4F]" />
+          <div className="w-16 h-16 bg-[#EDF2EF] rounded-2xl flex items-center justify-center mx-auto">
+            <CheckCircle className="w-8 h-8 text-[#1A4335]" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-[#0D2B1A]">
+            <h1 className="text-2xl font-bold text-[#002D31]">
               Bộ 24 AI agent của bạn đã sẵn sàng.
             </h1>
-            <p className="text-[#3D6B4A] leading-relaxed">
+            <p className="text-[#4A605A] leading-relaxed">
               Mình vừa gửi email kích hoạt về hộp thư của bạn.
               Kiểm tra inbox và cả spam nhé... đôi khi email tự lạc.
             </p>
@@ -118,10 +118,10 @@ export default function CamOnKhoa1Page() {
         </div>
 
         {/* ── Countdown upsell card ───────────────────────────────── */}
-        <div className="bg-white border-2 border-[#C0390E]/30 rounded-3xl overflow-hidden shadow-sm">
+        <div className="bg-white border-2 border-[#DC143C]/30 rounded-3xl overflow-hidden shadow-sm">
 
           {/* Header badge */}
-          <div className="bg-[#C0390E] px-6 py-3 text-center">
+          <div className="bg-[#DC143C] px-6 py-3 text-center">
             <p className="text-white text-sm font-semibold">
               Ưu đãi đặc biệt chỉ dành cho bạn vừa mua Khóa 1
             </p>
@@ -131,48 +131,48 @@ export default function CamOnKhoa1Page() {
 
             {/* Countdown */}
             <div className="space-y-2 text-center">
-              <p className="text-sm text-[#7A8C7E]">Ưu đãi này hết sau</p>
+              <p className="text-sm text-[#6B6B6B]">Ưu đãi này hết sau</p>
               <CountdownTimer />
             </div>
 
             {/* Copy */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#2D7A4F]" />
-                <h2 className="text-lg font-bold text-[#0D2B1A]">
+                <Users className="w-5 h-5 text-[#1A4335]" />
+                <h2 className="text-lg font-bold text-[#002D31]">
                   Muốn có đội trưởng AI kèm sát 30 ngày?
                 </h2>
               </div>
-              <p className="text-[#3D6B4A] leading-relaxed text-sm">
+              <p className="text-[#4A605A] leading-relaxed text-sm">
                 Vừa xong Khóa 1 bạn có đủ 24 AI agent rồi. Nhưng nếu muốn có người
                 kèm từng bước cho đến khi hệ thống thật sự tự chạy, đó là Khóa 2.
               </p>
-              <p className="text-[#3D6B4A] leading-relaxed text-sm">
+              <p className="text-[#4A605A] leading-relaxed text-sm">
                 Và vì bạn vừa trả 686.868đ cho Khóa 1, số tiền đó được trừ thẳng vào.
-                Bạn chỉ cần thêm <strong className="text-[#0D2B1A]">{extraNeeded}đ</strong> nữa.
+                Bạn chỉ cần thêm <strong className="text-[#002D31]">{extraNeeded}đ</strong> nữa.
               </p>
             </div>
 
             {/* Price breakdown */}
-            <div className="bg-[#FAF7F2] border border-[#DDD8CB] rounded-2xl p-4 space-y-3">
+            <div className="bg-[#F5F3EF] border border-[#E2DFDA] rounded-2xl p-4 space-y-3">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-[#7A8C7E]">Giá Khóa 2 đầy đủ</span>
-                <span className="line-through text-[#7A8C7E]">3.868.686đ</span>
+                <span className="text-[#6B6B6B]">Giá Khóa 2 đầy đủ</span>
+                <span className="line-through text-[#6B6B6B]">3.868.686đ</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-[#3D6B4A]">Bạn đã trả (Khóa 1)</span>
-                <span className="text-[#2D7A4F] font-semibold">-686.868đ</span>
+                <span className="text-[#4A605A]">Bạn đã trả (Khóa 1)</span>
+                <span className="text-[#1A4335] font-semibold">-686.868đ</span>
               </div>
-              <div className="h-px bg-[#DDD8CB]" />
+              <div className="h-px bg-[#E2DFDA]" />
               <div className="flex justify-between items-center">
-                <span className="font-bold text-[#0D2B1A]">Bạn cần thêm</span>
-                <span className="font-bold text-[#C0390E] text-xl">{extraNeeded}đ</span>
+                <span className="font-bold text-[#002D31]">Bạn cần thêm</span>
+                <span className="font-bold text-[#DC143C] text-xl">{extraNeeded}đ</span>
               </div>
             </div>
 
             {/* What Khóa 2 adds */}
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-[#0D2B1A]">Khóa 2 thêm vào so với Khóa 1:</p>
+              <p className="text-sm font-semibold text-[#002D31]">Khóa 2 thêm vào so với Khóa 1:</p>
               <ul className="space-y-2">
                 {[
                   'Tiểu Hà Mã kèm sát 24/7 qua Telegram',
@@ -180,8 +180,8 @@ export default function CamOnKhoa1Page() {
                   'Cam kết: 30 ngày có hệ thống hoặc mình sửa cùng',
                   '5 bonus: 489 tiêu đề, BRAND_DNA, 27 yếu tố, ma trận content, buổi soi hệ thống',
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#3D6B4A]">
-                    <CheckCircle className="w-4 h-4 text-[#2D7A4F] flex-shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-2 text-sm text-[#4A605A]">
+                    <CheckCircle className="w-4 h-4 text-[#1A4335] flex-shrink-0 mt-0.5" />
                     {item}
                   </li>
                 ))}
@@ -189,7 +189,7 @@ export default function CamOnKhoa1Page() {
             </div>
 
             {/* Neo giá */}
-            <div className="bg-[#EAF5EF] border border-[#2D7A4F]/20 rounded-xl p-4 text-sm text-[#3D6B4A] leading-relaxed">
+            <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-xl p-4 text-sm text-[#4A605A] leading-relaxed">
               Nếu thuê đủ: 24 AI agent (50tr/tháng) + SOP (20tr) + đội trưởng kèm sát (20tr) = 90tr+ tự lo.
               Bạn trả một lần 3.868.686đ. Phần còn lại sau khi trừ Khóa 1 chỉ là {extraNeeded}đ.
             </div>
@@ -198,27 +198,27 @@ export default function CamOnKhoa1Page() {
             <div className="space-y-3">
               <button
                 onClick={openCheckout}
-                className="flex items-center justify-center gap-2 w-full h-14 bg-[#C0390E] hover:bg-[#A0300B] text-white font-bold text-base rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-2 w-full h-14 bg-[#DC143C] hover:bg-[#B30E2F] text-white font-bold text-base rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5"
               >
                 Nâng Cấp Lên Khóa 2
                 <ArrowRight className="w-5 h-5" />
               </button>
-              <p className="text-center text-xs text-[#7A8C7E] flex items-center justify-center gap-1.5">
+              <p className="text-center text-xs text-[#6B6B6B] flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Bảo hành 14 ngày hoàn 100%. Chỉ 20 suất mỗi đợt.
               </p>
             </div>
 
             {/* Xem trang bán hàng đầy đủ */}
-            <p className="text-center text-sm text-[#7A8C7E]">
+            <p className="text-center text-sm text-[#6B6B6B]">
               Muốn xem chi tiết trước?{' '}
-              <Link href="/coaching" className="text-[#3D6B4A] underline font-medium">
+              <Link href="/coaching" className="text-[#4A605A] underline font-medium">
                 Xem trang Khóa 2 đầy đủ
               </Link>
             </p>
 
             {/* Soft close */}
-            <p className="text-center text-sm text-[#7A8C7E]">
+            <p className="text-center text-sm text-[#6B6B6B]">
               Chưa muốn nâng cấp ngay cũng được. Khóa 1 đang chờ trong hộp thư rồi.
             </p>
           </div>
@@ -226,25 +226,25 @@ export default function CamOnKhoa1Page() {
 
         {/* ── Footer nhỏ ────────────────────────────────────────── */}
         <div className="text-center space-y-2 pb-6">
-          <p className="text-sm text-[#7A8C7E]">
+          <p className="text-sm text-[#6B6B6B]">
             Cần hỗ trợ?{' '}
             <a
               href="https://t.me/KentHoang"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#3D6B4A] underline font-medium"
+              className="text-[#4A605A] underline font-medium"
             >
               Nhắn @KentHoang trên Telegram
             </a>
           </p>
-          <p className="text-xs text-[#7A8C7E]">
-            <Link href="/" className="hover:text-[#3D6B4A] transition-colors">DungHoang.com</Link>
+          <p className="text-xs text-[#6B6B6B]">
+            <Link href="/" className="hover:text-[#4A605A] transition-colors">DungHoang.com</Link>
             {' '}·{' '}
-            <Link href="/24-ai-agent" className="hover:text-[#3D6B4A] transition-colors">
+            <Link href="/24-ai-agent" className="hover:text-[#4A605A] transition-colors">
               Khóa 1
             </Link>
             {' '}·{' '}
-            <Link href="/coaching" className="hover:text-[#3D6B4A] transition-colors">
+            <Link href="/coaching" className="hover:text-[#4A605A] transition-colors">
               Khóa 2
             </Link>
           </p>

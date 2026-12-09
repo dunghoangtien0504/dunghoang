@@ -179,11 +179,11 @@ export default function CRMOverviewPage() {
           <p className="text-text-muted text-xs mb-4">5 tháng gần nhất (triệu đồng)</p>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={MONTHLY} margin={{ top:4, right:4, left:-20, bottom:0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false}/>
-              <XAxis dataKey="month" tick={{ fill:'#7A8C7E', fontSize:11 }} axisLine={false} tickLine={false}/>
-              <YAxis tick={{ fill:'#7A8C7E', fontSize:10 }} axisLine={false} tickLine={false}/>
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false}/>
+              <XAxis dataKey="month" tick={{ fill:'#6B6B6B', fontSize:11 }} axisLine={false} tickLine={false}/>
+              <YAxis tick={{ fill:'#6B6B6B', fontSize:10 }} axisLine={false} tickLine={false}/>
               <Tooltip content={<CT/>}/>
-              <Bar dataKey="revenue" fill="#C0390E" radius={[5,5,0,0]} maxBarSize={32}/>
+              <Bar dataKey="revenue" fill="#DC143C" radius={[5,5,0,0]} maxBarSize={32}/>
             </BarChart>
           </ResponsiveContainer>
         </div>

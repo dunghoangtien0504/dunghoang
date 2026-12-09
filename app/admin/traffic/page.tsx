@@ -32,9 +32,9 @@ const GROUP_OPTIONS: { key: GroupKey; label: string }[] = [
 ]
 
 const DEVICE_COLORS: Record<string, string> = {
-  desktop: '#0D2B1A',
-  mobile:  '#C0390E',
-  tablet:  '#88860B',
+  desktop: '#002D31',
+  mobile:  '#DC143C',
+  tablet:  '#B8882D',
 }
 const DEVICE_LABELS: Record<string, string> = {
   desktop: 'Máy tính',
@@ -246,20 +246,20 @@ export default function TrafficPage() {
           <AreaChart data={data?.timeline ?? []} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
             <defs>
               <linearGradient id="gViews" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#C0390E" stopOpacity={0.3} />
-                <stop offset="100%" stopColor="#C0390E" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#DC143C" stopOpacity={0.3} />
+                <stop offset="100%" stopColor="#DC143C" stopOpacity={0.02} />
               </linearGradient>
               <linearGradient id="gUnique" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0D2B1A" stopOpacity={0.2} />
-                <stop offset="100%" stopColor="#0D2B1A" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="#002D31" stopOpacity={0.2} />
+                <stop offset="100%" stopColor="#002D31" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-            <XAxis dataKey="label" tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+            <XAxis dataKey="label" tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
             <Tooltip content={<ChartTooltip />} />
-            <Area type="monotone" dataKey="views" stroke="#C0390E" strokeWidth={2} fill="url(#gViews)" name="views" />
-            <Area type="monotone" dataKey="unique" stroke="#0D2B1A" strokeWidth={2} fill="url(#gUnique)" name="unique" />
+            <Area type="monotone" dataKey="views" stroke="#DC143C" strokeWidth={2} fill="url(#gViews)" name="views" />
+            <Area type="monotone" dataKey="unique" stroke="#002D31" strokeWidth={2} fill="url(#gUnique)" name="unique" />
           </AreaChart>
         </ResponsiveContainer>
         <div className="flex items-center gap-4 mt-3 justify-center">
@@ -366,11 +366,11 @@ export default function TrafficPage() {
           <h3 className="section-title mb-4">Phân bố theo giờ</h3>
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={data.timeline} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-              <XAxis dataKey="label" tick={{ fill: '#7A8C7E', fontSize: 9 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+              <XAxis dataKey="label" tick={{ fill: '#6B6B6B', fontSize: 9 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
               <Tooltip content={<ChartTooltip />} />
-              <Bar dataKey="views" fill="#C0390E" opacity={0.85} radius={[3, 3, 0, 0]} maxBarSize={18} name="views" />
+              <Bar dataKey="views" fill="#DC143C" opacity={0.85} radius={[3, 3, 0, 0]} maxBarSize={18} name="views" />
             </BarChart>
           </ResponsiveContainer>
         </div>

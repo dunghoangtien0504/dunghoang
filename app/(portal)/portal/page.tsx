@@ -56,30 +56,30 @@ export default function DashboardPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#F6F0E4]">
-        <div className="w-6 h-6 border-2 border-[#1D9E75] border-t-transparent rounded-full animate-spin" />
+      <div className="flex items-center justify-center min-h-screen bg-[#FBFAF7]">
+        <div className="w-6 h-6 border-2 border-[#1A4335] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F0E4]">
+    <div className="min-h-screen bg-[#FBFAF7]">
 
       {/* Nav */}
-      <nav className="bg-[#0D2B1A] sticky top-0 z-40">
+      <nav className="bg-[#002D31] sticky top-0 z-40">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-          <span className="text-[#F6F0E4] font-black font-mono text-sm">DungHoang.com</span>
+          <span className="text-[#FBFAF7] font-black font-mono text-sm">DungHoang.com</span>
           <div className="flex items-center gap-4">
-            <span className="text-[#F6F0E4]/40 text-xs hidden sm:block">{user?.email}</span>
-            <a href="/portal/cong-tac-vien" className="text-[#F6F0E4]/60 hover:text-[#F6F0E4] text-xs transition-colors">
+            <span className="text-[#FBFAF7]/40 text-xs hidden sm:block">{user?.email}</span>
+            <a href="/portal/cong-tac-vien" className="text-[#FBFAF7]/60 hover:text-[#FBFAF7] text-xs transition-colors">
               Cộng tác viên
             </a>
-            <a href="/portal/tai-khoan" className="text-[#F6F0E4]/60 hover:text-[#F6F0E4] text-xs transition-colors">
+            <a href="/portal/tai-khoan" className="text-[#FBFAF7]/60 hover:text-[#FBFAF7] text-xs transition-colors">
               Tài khoản
             </a>
             <button
               onClick={() => supabase!.auth.signOut().then(() => router.push('/portal/login'))}
-              className="text-xs text-[#F6F0E4]/40 hover:text-[#F6F0E4]/70 transition-colors"
+              className="text-xs text-[#FBFAF7]/40 hover:text-[#FBFAF7]/70 transition-colors"
             >
               Đăng xuất
             </button>
@@ -90,9 +90,9 @@ export default function DashboardPage() {
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
 
         {/* Header */}
-        <div className="bg-[#0D2B1A] rounded-2xl p-6 space-y-1">
-          <p className="text-[#F6F0E4]/50 text-xs font-mono uppercase tracking-widest">Khu học viên</p>
-          <h1 className="text-xl font-black text-[#F6F0E4]">
+        <div className="bg-[#002D31] rounded-2xl p-6 space-y-1">
+          <p className="text-[#FBFAF7]/50 text-xs font-mono uppercase tracking-widest">Khu học viên</p>
+          <h1 className="text-xl font-black text-[#FBFAF7]">
             {enrollments.length > 0
               ? `${enrollments.length} khóa đang chờ bạn`
               : 'Chưa có khóa học nào'}
@@ -109,20 +109,20 @@ export default function DashboardPage() {
                 <a
                   key={e.course_id}
                   href={`/portal/${e.course_id}`}
-                  className="group flex items-center gap-4 bg-white border border-gray-100 rounded-2xl p-5 hover:border-[#0D2B1A]/20 hover:shadow-sm transition-all"
+                  className="group flex items-center gap-4 bg-white border border-gray-100 rounded-2xl p-5 hover:border-[#002D31]/20 hover:shadow-sm transition-all"
                 >
                   <div className={`w-12 h-12 rounded-xl ${accent} flex items-center justify-center flex-shrink-0 text-xl`}>
                     {emoji}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-[#0D2B1A] text-sm leading-snug group-hover:text-[#1D9E75] transition-colors">
+                    <p className="font-bold text-[#002D31] text-sm leading-snug group-hover:text-[#1A4335] transition-colors">
                       {e.course_products?.name}
                     </p>
                     <p className="text-xs text-gray-400 mt-0.5">
                       Đăng ký {new Date(e.enrolled_at).toLocaleDateString('vi-VN')}
                     </p>
                   </div>
-                  <ChevronRight size={16} className="text-gray-300 group-hover:text-[#1D9E75] flex-shrink-0 transition-colors" />
+                  <ChevronRight size={16} className="text-gray-300 group-hover:text-[#1A4335] flex-shrink-0 transition-colors" />
                 </a>
               )
             })}
@@ -131,13 +131,13 @@ export default function DashboardPage() {
           <div className="bg-white rounded-2xl border border-dashed border-gray-200 p-12 text-center space-y-4">
             <Lock size={32} className="text-gray-300 mx-auto" />
             <div>
-              <p className="font-bold text-[#0D2B1A]">Chưa có khóa học nào</p>
+              <p className="font-bold text-[#002D31]">Chưa có khóa học nào</p>
               <p className="text-sm text-gray-400 mt-1">
                 Nếu đã mua, liên hệ Dũng qua Telegram để được cấp quyền.
               </p>
             </div>
             <a href="/khoa-1"
-              className="inline-block bg-[#0D2B1A] text-white text-sm px-6 py-3 rounded-xl hover:bg-[#1D9E75] transition-colors font-bold">
+              className="inline-block bg-[#002D31] text-white text-sm px-6 py-3 rounded-xl hover:bg-[#1A4335] transition-colors font-bold">
               Xem Khóa 1 — 868.686đ →
             </a>
           </div>
@@ -147,23 +147,23 @@ export default function DashboardPage() {
 
         {/* Cộng tác viên */}
         <a href="/portal/cong-tac-vien"
-          className="group flex items-center gap-4 bg-white border border-gray-100 rounded-2xl p-5 hover:border-[#0D2B1A]/20 hover:shadow-sm transition-all">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0 text-xl text-[#2D7A4F]">
+          className="group flex items-center gap-4 bg-white border border-gray-100 rounded-2xl p-5 hover:border-[#002D31]/20 hover:shadow-sm transition-all">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0 text-xl text-[#1A4335]">
             🤝
           </div>
           <div className="flex-1">
-            <p className="font-bold text-[#0D2B1A] text-sm group-hover:text-[#1D9E75] transition-colors">
+            <p className="font-bold text-[#002D31] text-sm group-hover:text-[#1A4335] transition-colors">
               Chương trình Cộng tác viên
             </p>
             <p className="text-xs text-gray-400 mt-0.5">Giới thiệu khóa học — Nhận hoa hồng 10–20%</p>
           </div>
-          <ChevronRight size={16} className="text-gray-300 group-hover:text-[#1D9E75] flex-shrink-0 transition-colors" />
+          <ChevronRight size={16} className="text-gray-300 group-hover:text-[#1A4335] flex-shrink-0 transition-colors" />
         </a>
 
         {/* Tips */}
         {enrollments.length > 0 && (
           <div className="bg-white border border-gray-100 rounded-2xl p-6 space-y-4">
-            <p className="font-bold text-[#0D2B1A] text-sm">Gợi ý bắt đầu</p>
+            <p className="font-bold text-[#002D31] text-sm">Gợi ý bắt đầu</p>
             <div className="space-y-3">
               {[
                 'Học 1 skill → làm thử ngay → thấy kết quả → học skill tiếp. Đừng xem hết một lúc.',
@@ -171,7 +171,7 @@ export default function DashboardPage() {
                 'Bị kẹt ở đâu? Vào group Telegram — Tiểu Hà Mã hỗ trợ 24/7.',
               ].map((tip, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <CheckCircle size={15} className="text-[#1D9E75] mt-0.5 flex-shrink-0" />
+                  <CheckCircle size={15} className="text-[#1A4335] mt-0.5 flex-shrink-0" />
                   <p className="text-sm text-gray-600">{tip}</p>
                 </div>
               ))}

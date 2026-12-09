@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap&subset=vietnamese');
 
 @tailwind base;
 @tailwind components;
@@ -6,11 +6,11 @@
 
 /* ─── CSS Variables ──────────────────────────────────────────── */
 :root {
-  --brand-dark:   #0D2B1A;
-  --brand-bg:     #F6F0E4;
-  --brand-accent: #C0390E;
-  --brand-olive:  #88860B;
-  --brand-border: #3D6B4A;
+  --brand-dark:   #002D31;
+  --brand-bg:     #FBFAF7;
+  --brand-accent: #DC143C;
+  --brand-olive:  #B8882D;
+  --brand-border: #4A605A;
   --sidebar-width: 224px;
   --sidebar-collapsed: 60px;
   --header-height: 52px;
@@ -21,9 +21,18 @@
 
 html { color-scheme: light; }
 
+/* Tiêu đề: Plus Jakarta Sans, chặt chữ nhẹ; không để 1 chữ rơi xuống dòng cuối */
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+p, li, blockquote, figcaption { text-wrap: pretty; }
+::selection { background: rgba(220,20,60,0.18); color: #B30E2F; }
+
 body {
-  background-color: #F6F0E4;
-  color: #0D2B1A;
+  background-color: #FBFAF7;
+  color: #002D31;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
@@ -32,9 +41,9 @@ body {
 
 /* ─── Scrollbar ──────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: #EDE8DC; }
-::-webkit-scrollbar-thumb { background: #C4BCA8; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3D6B4A; }
+::-webkit-scrollbar-track { background: #EEEBE6; }
+::-webkit-scrollbar-thumb { background: #C9C4BC; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4A605A; }
 
 /* ─── Component Classes ──────────────────────────────────────── */
 @layer components {
@@ -176,14 +185,14 @@ body {
 .prose-dh h2 {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #0D2B1A;
+  color: #002D31;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
 .prose-dh h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0D2B1A;
+  color: #002D31;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -202,22 +211,22 @@ body {
   content: "→";
   position: absolute;
   left: 0;
-  color: #3D6B4A;
+  color: #4A605A;
   font-weight: 600;
 }
-.prose-dh strong { color: #0D2B1A; font-weight: 700; }
-.prose-dh a { color: #3D6B4A; text-decoration: underline; }
+.prose-dh strong { color: #002D31; font-weight: 700; }
+.prose-dh a { color: #4A605A; text-decoration: underline; }
 
 /* ─── Recharts overrides (light theme) ───────────────────────── */
 .recharts-cartesian-grid-horizontal line,
 .recharts-cartesian-grid-vertical line {
-  stroke: #DDD8CB !important;
+  stroke: #E2DFDA !important;
 }
 .recharts-tooltip-wrapper .recharts-default-tooltip {
   background: #FFFFFF !important;
-  border: 1px solid #DDD8CB !important;
+  border: 1px solid #E2DFDA !important;
   border-radius: 10px !important;
-  box-shadow: 0 4px 12px rgba(13,43,26,0.10) !important;
+  box-shadow: 0 4px 12px rgba(0,45,49,0.10) !important;
 }
 
 /* ─── UI/UX Custom Animations ───────────────────────────────── */
@@ -239,10 +248,10 @@ body {
 
 /* Vân giấy rất nhẹ, đặt dưới mọi bề mặt của game */
 .tkl-giay {
-  background-color: #F6F0E4;
+  background-color: #FBFAF7;
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(136,134,11,0.055), transparent 42%),
-    radial-gradient(circle at 88% 78%, rgba(192,57,14,0.045), transparent 45%),
+    radial-gradient(circle at 15% 12%, rgba(184,136,45,0.055), transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(220,20,60,0.045), transparent 45%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
@@ -254,15 +263,15 @@ body {
 
 /* Thẻ giấy: viền mảnh, đổ bóng thấp, cảm giác in ấn */
 .tkl-the {
-  background: #FFFDF8;
-  border: 1px solid #E2DCCC;
+  background: #FFFFFF;
+  border: 1px solid #E2DFDA;
   border-radius: 0.875rem;
-  box-shadow: 0 1px 2px rgba(13, 43, 26, 0.05), 0 6px 16px -10px rgba(13, 43, 26, 0.18);
+  box-shadow: 0 1px 2px rgba(0,45,49, 0.05), 0 6px 16px -10px rgba(0,45,49, 0.18);
 }
 
 /* Vòng focus thấy rõ cho bàn phím, dùng chung toàn game */
 .tkl-focus:focus-visible {
-  outline: 2px solid #C0390E;
+  outline: 2px solid #DC143C;
   outline-offset: 2px;
   border-radius: 0.75rem;
 }
@@ -289,8 +298,8 @@ body {
 .tkl-lac { animation: tklLac 420ms cubic-bezier(0.16, 1, 0.3, 1); }
 
 @keyframes tklNhipTim {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 14, 0.32); }
-  50%      { box-shadow: 0 0 0 7px rgba(192, 57, 14, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220,20,60, 0.32); }
+  50%      { box-shadow: 0 0 0 7px rgba(220,20,60, 0); }
 }
 .tkl-nhip { animation: tklNhipTim 1.9s ease-out infinite; }
 
@@ -304,11 +313,11 @@ body {
   }
 }
 
-/* Chữ phụ của game phải đạt 4.5:1 trên nền kem. Token chung #7A8C7E chỉ được
+/* Chữ phụ của game phải đạt 4.5:1 trên nền kem. Token chung #6B6B6B chỉ được
    3.5:1 nên trong phạm vi game dùng sắc đậm hơn. */
 .tkl-giay .text-text-muted { color: #5A6C5E; }
-/* Nhãn ô liu cỡ nhỏ cũng vậy: #88860B chỉ được 3.4:1 trên nền kem. */
-.tkl-giay .text-brand-olive { color: #5F5D08; }
+/* Nhãn ô liu cỡ nhỏ cũng vậy: #B8882D chỉ được 3.4:1 trên nền kem. */
+.tkl-giay .text-brand-olive { color: #8A6620; }
 
 /* ═══════════════════════════════════════════════════════════════
    GAME 3D: chiều sâu bằng CSS transform, không dùng WebGL.
@@ -337,14 +346,14 @@ body {
 }
 .tkl-o3d {
   box-shadow:
-    0 3px 0 -1px rgba(13, 43, 26, 0.26),
-    0 5px 7px -4px rgba(13, 43, 26, 0.3);
+    0 3px 0 -1px rgba(0,45,49, 0.26),
+    0 5px 7px -4px rgba(0,45,49, 0.3);
 }
 .tkl-o3d.tkl-o-cao {
   transform: translateY(-4px) translateZ(18px);
   box-shadow:
-    0 6px 0 -1px rgba(13, 43, 26, 0.34),
-    0 16px 22px -10px rgba(13, 43, 26, 0.45);
+    0 6px 0 -1px rgba(0,45,49, 0.34),
+    0 16px 22px -10px rgba(0,45,49, 0.45);
 }
 
 /* Xúc xắc: khối lập phương thật, sáu mặt */
@@ -364,17 +373,17 @@ body {
   gap: 2px;
   padding: 14%;
   border-radius: 18%;
-  background: linear-gradient(150deg, #1B4630 0%, #0D2B1A 62%, #08200F 100%);
+  background: linear-gradient(150deg, #1B4630 0%, #002D31 62%, #08200F 100%);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18), inset 0 -2px 5px rgba(0, 0, 0, 0.45);
   backface-visibility: hidden;
 }
 .tkl-cham3d {
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F6F0E4 45%, #C9C1AE 100%);
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FBFAF7 45%, #C9C1AE 100%);
   box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.35);
 }
 .tkl-bong-xx {
-  filter: drop-shadow(0 10px 8px rgba(13, 43, 26, 0.28));
+  filter: drop-shadow(0 10px 8px rgba(0,45,49, 0.28));
 }
 
 /* Quân cờ: vòm nổi có bóng đổ */
@@ -383,7 +392,7 @@ body {
   border-radius: 50%;
   background-image: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 52%),
     radial-gradient(circle at 68% 82%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 58%);
-  box-shadow: 0 2px 3px rgba(13, 43, 26, 0.45), inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 3px rgba(0,45,49, 0.45), inset 0 -1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* Thẻ bài lật ra khi rút */
@@ -403,7 +412,7 @@ body {
   inset: 0;
   border-radius: inherit;
   background: #F1EBDD;
-  border: 1px solid #E2DCCC;
+  border: 1px solid #E2DFDA;
   z-index: -1;
 }
 .tkl-chong-the::before { transform: translateY(7px) scale(0.985); }

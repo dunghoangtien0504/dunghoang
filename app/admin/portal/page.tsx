@@ -77,7 +77,7 @@ export default function AdminPortalPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#0d2b1a]">Duyệt bài — Portal khóa học</h1>
+          <h1 className="text-xl font-bold text-[#002D31]">Duyệt bài — Portal khóa học</h1>
           <p className="text-sm text-gray-400 mt-0.5">Học viên nộp bài → bạn approve/reject → hệ thống cập nhật tiến độ</p>
         </div>
         <button onClick={load} className="text-xs text-gray-400 hover:text-gray-600 underline">Tải lại</button>
@@ -89,8 +89,8 @@ export default function AdminPortalPage() {
           <button key={f} onClick={() => setFilter(f)}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
               filter === f
-                ? 'bg-[#0d2b1a] text-white'
-                : 'bg-white border border-gray-200 text-gray-500 hover:border-[#0d2b1a]/30'
+                ? 'bg-[#002D31] text-white'
+                : 'bg-white border border-gray-200 text-gray-500 hover:border-[#002D31]/30'
             }`}>
             {f === 'pending'  && '⏳ Chờ duyệt'}
             {f === 'approved' && '✅ Đã duyệt'}
@@ -103,7 +103,7 @@ export default function AdminPortalPage() {
       {/* List */}
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="w-6 h-6 border-2 border-[#1D9E75] border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[#1A4335] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : items.length === 0 ? (
         <div className="bg-white rounded-2xl border border-dashed border-gray-200 p-12 text-center">
@@ -143,7 +143,7 @@ export default function AdminPortalPage() {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[#0d2b1a] text-sm leading-snug">
+                    <p className="font-semibold text-[#002D31] text-sm leading-snug">
                       {item.lessons?.title ?? 'Bài không rõ'}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5 flex-wrap">
@@ -168,7 +168,7 @@ export default function AdminPortalPage() {
                     <div className="space-y-2">
                       {item.submission_url && (
                         <a href={item.submission_url} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm text-[#1D9E75] underline">
+                          className="inline-flex items-center gap-1.5 text-sm text-[#1A4335] underline">
                           <ExternalLink size={13} /> Mở link bài nộp
                         </a>
                       )}
@@ -188,7 +188,7 @@ export default function AdminPortalPage() {
                         onChange={e => setNotes(n => ({ ...n, [item.id]: e.target.value }))}
                         rows={2}
                         placeholder="Viết nhận xét ngắn gọn cho học viên..."
-                        className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#1D9E75] resize-none"
+                        className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#1A4335] resize-none"
                       />
                     </div>
 

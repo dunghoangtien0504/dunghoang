@@ -113,7 +113,7 @@ function DayCard({
   }, [userId, canSubmit, isDone, lesson.id, onProgressChange])
 
   return (
-    <div className={`bg-white rounded-2xl border transition-all ${open ? 'border-[#0D2B1A]/20 shadow-sm' : cfg.ring}`}>
+    <div className={`bg-white rounded-2xl border transition-all ${open ? 'border-[#002D31]/20 shadow-sm' : cfg.ring}`}>
       {/* Header row */}
       <button
         onClick={() => !isLocked && setOpen(o => !o)}
@@ -126,19 +126,19 @@ function DayCard({
             ? 'bg-emerald-50 border-emerald-200'
             : isLocked
               ? 'bg-gray-50 border-gray-100'
-              : 'bg-[#0D2B1A]/5 border-[#0D2B1A]/10'
+              : 'bg-[#002D31]/5 border-[#002D31]/10'
         }`}>
           {isDone
             ? <CheckCircle2 size={18} className="text-emerald-500" />
             : isLocked
               ? <Lock size={14} className="text-gray-300" />
-              : <span className="text-xs font-black text-[#0D2B1A]">{String(index + 1).padStart(2,'0')}</span>
+              : <span className="text-xs font-black text-[#002D31]">{String(index + 1).padStart(2,'0')}</span>
           }
         </div>
 
         {/* Title + status */}
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-bold leading-snug ${isLocked ? 'text-gray-300' : 'text-[#0D2B1A]'}`}>
+          <p className={`text-sm font-bold leading-snug ${isLocked ? 'text-gray-300' : 'text-[#002D31]'}`}>
             Bài {index + 1} · {lesson.title}
           </p>
           <div className="flex items-center gap-2 mt-1">
@@ -184,7 +184,7 @@ function DayCard({
           {(lesson.content_html || lesson.description) && (
             <div className="p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#0D2B1A] uppercase tracking-widest">Hướng Dẫn</span>
+                <span className="text-xs font-bold text-[#002D31] uppercase tracking-widest">Hướng Dẫn</span>
                 <div className="flex-1 h-px bg-gray-100" />
               </div>
               {lesson.content_html ? (
@@ -216,7 +216,7 @@ function DayCard({
           {canSubmit && (
             <div className="p-5 space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#0D2B1A] uppercase tracking-widest">Nộp Bài</span>
+                <span className="text-xs font-bold text-[#002D31] uppercase tracking-widest">Nộp Bài</span>
                 <div className="flex-1 h-px bg-gray-100" />
                 {hasExistingSubmission && status === 'submitted' && (
                   <span className="text-xs text-blue-500 font-medium">Đang chờ duyệt</span>
@@ -258,7 +258,7 @@ function DayCard({
                       value={subUrl}
                       onChange={e => setSubUrl(e.target.value)}
                       placeholder="https://..."
-                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75]/20 transition-colors"
+                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A4335] focus:ring-1 focus:ring-[#1A4335]/20 transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -268,7 +268,7 @@ function DayCard({
                       onChange={e => setSubNote(e.target.value)}
                       rows={3}
                       placeholder="Bạn đã làm gì, kết quả trông thế nào, điều gì bạn thấy thú vị nhất..."
-                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1D9E75] focus:ring-1 focus:ring-[#1D9E75]/20 transition-colors resize-none"
+                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A4335] focus:ring-1 focus:ring-[#1A4335]/20 transition-colors resize-none"
                     />
                   </div>
 
@@ -276,7 +276,7 @@ function DayCard({
                     <button
                       onClick={handleSubmit}
                       disabled={saving || (!subUrl.trim() && !subNote.trim())}
-                      className="flex items-center gap-2 bg-[#0D2B1A] hover:bg-[#1a4a2e] disabled:opacity-40 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
+                      className="flex items-center gap-2 bg-[#002D31] hover:bg-[#1A4335] disabled:opacity-40 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-colors"
                     >
                       <Send size={13} />
                       {saving ? 'Đang gửi...' : saved ? 'Đã gửi ✓' : hasExistingSubmission ? 'Gửi lại' : 'Nộp bài'}
@@ -380,7 +380,7 @@ export default function CoursePage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="w-6 h-6 border-2 border-[#1D9E75] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#1A4335] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -389,20 +389,20 @@ export default function CoursePage() {
     <div className="max-w-2xl mx-auto space-y-4 pb-12">
 
       {/* Header */}
-      <div className="bg-[#0D2B1A] rounded-2xl p-6 space-y-4">
+      <div className="bg-[#002D31] rounded-2xl p-6 space-y-4">
         <div>
-          <p className="text-[#F6F0E4]/50 text-xs font-mono uppercase tracking-wider mb-1">DungHoang.com · Khu học viên</p>
-          <h1 className="text-lg font-black text-[#F6F0E4] leading-snug">{courseName}</h1>
+          <p className="text-[#FBFAF7]/50 text-xs font-mono uppercase tracking-wider mb-1">DungHoang.com · Khu học viên</p>
+          <h1 className="text-lg font-black text-[#FBFAF7] leading-snug">{courseName}</h1>
         </div>
         {enrolled && (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[#F6F0E4]/60">Tiến độ</span>
-              <span className="text-[#F6F0E4] font-bold">{completedCount}/{totalCount} bài hoàn thành</span>
+              <span className="text-[#FBFAF7]/60">Tiến độ</span>
+              <span className="text-[#FBFAF7] font-bold">{completedCount}/{totalCount} bài hoàn thành</span>
             </div>
             <div className="h-2 bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#1D9E75] rounded-full transition-all duration-700"
+                className="h-full bg-[#1A4335] rounded-full transition-all duration-700"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -434,8 +434,8 @@ export default function CoursePage() {
             <div key={lesson.id}>
               {showGroupHeader && (
                 <div className={`flex items-center gap-3 px-1 ${i > 0 ? 'pt-4' : ''} pb-1`}>
-                  <span className="text-xs font-bold text-[#7A8C7E] uppercase tracking-widest">{group}</span>
-                  <div className="flex-1 h-px bg-[#DDD8CB]" />
+                  <span className="text-xs font-bold text-[#6B6B6B] uppercase tracking-widest">{group}</span>
+                  <div className="flex-1 h-px bg-[#E2DFDA]" />
                 </div>
               )}
               <DayCard
@@ -453,11 +453,11 @@ export default function CoursePage() {
 
       {/* Upsell if not enrolled */}
       {!enrolled && (
-        <div className="bg-[#0D2B1A] rounded-2xl p-6 text-center space-y-4">
-          <p className="text-[#F6F0E4]/70 text-sm">Mua khóa học để mở khóa toàn bộ {totalCount} ngày</p>
+        <div className="bg-[#002D31] rounded-2xl p-6 text-center space-y-4">
+          <p className="text-[#FBFAF7]/70 text-sm">Mua khóa học để mở khóa toàn bộ {totalCount} ngày</p>
           <a
             href={slug === 'landing-page' ? '/landing-page' : slug === 'khoa-1' ? '/khoa-1' : `/${slug.replace('_', '-')}`}
-            className="inline-block bg-[#1D9E75] text-white text-sm px-8 py-3 rounded-xl font-bold hover:bg-[#17875f] transition-colors"
+            className="inline-block bg-[#1A4335] text-white text-sm px-8 py-3 rounded-xl font-bold hover:bg-[#17875f] transition-colors"
           >
             Xem chi tiết →
           </a>

@@ -52,10 +52,10 @@ export default function RevenueChart({ data }: { data?: RevenueDay[] | null }) {
       </div>
       <ResponsiveContainer width="100%" height={230}>
         <ComposedChart data={chartData} margin={{ top: 4, right: 4, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-          <XAxis dataKey="date" tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
-          <YAxis yAxisId="rev" orientation="left" tickFormatter={fmtRev} tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
-          <YAxis yAxisId="ord" orientation="right" tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+          <XAxis dataKey="date" tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <YAxis yAxisId="rev" orientation="left" tickFormatter={fmtRev} tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <YAxis yAxisId="ord" orientation="right" tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
           <Tooltip content={<CustomTooltip />} />
           <Legend
             formatter={(v) => (
@@ -63,8 +63,8 @@ export default function RevenueChart({ data }: { data?: RevenueDay[] | null }) {
             )}
             wrapperStyle={{ paddingTop: '10px' }}
           />
-          <Bar yAxisId="rev" dataKey="revenue" fill="#C0390E" opacity={isEmpty ? 0.2 : 0.85} radius={[4,4,0,0]} maxBarSize={22} />
-          <Line yAxisId="ord" type="monotone" dataKey="orders" stroke="#0D2B1A" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#0D2B1A' }} />
+          <Bar yAxisId="rev" dataKey="revenue" fill="#DC143C" opacity={isEmpty ? 0.2 : 0.85} radius={[4,4,0,0]} maxBarSize={22} />
+          <Line yAxisId="ord" type="monotone" dataKey="orders" stroke="#002D31" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#002D31' }} />
         </ComposedChart>
       </ResponsiveContainer>
     </div>

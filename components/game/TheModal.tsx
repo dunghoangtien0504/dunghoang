@@ -99,7 +99,7 @@ export default function TheModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={tieuDeId}
-        className="tkl-lat relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-[#FFFDF8] shadow-card-lg tkl-chong-the sm:max-w-lg sm:rounded-2xl"
+        className="tkl-lat relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-[#FFFFFF] shadow-card-lg tkl-chong-the sm:max-w-lg sm:rounded-2xl"
       >
         {/* Dải màu và nhãn loại thẻ, kiểu đầu thẻ bài in */}
         <div
@@ -289,7 +289,7 @@ export default function TheModal({
                   key={lc.nhan}
                   type="button"
                   onClick={() => onChonDoiNguoi(i)}
-                  className="tkl-cham tkl-focus block w-full rounded-xl border border-border bg-white p-3.5 text-left hover:border-brand-accent hover:bg-[#FCEBE4]"
+                  className="tkl-cham tkl-focus block w-full rounded-xl border border-border bg-white p-3.5 text-left hover:border-brand-accent hover:bg-[#FCE8EC]"
                 >
                   <span className="block text-[15px] font-semibold text-brand-dark">{lc.nhan}</span>
                   <span className="tkl-so mt-0.5 block text-[13px] leading-relaxed text-text-secondary">
@@ -431,7 +431,7 @@ function OTien({
 
 function CanhBao({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-3 flex gap-2 rounded-xl border border-warning/25 bg-warning-light px-3 py-2 text-[13px] leading-relaxed text-[#5F5D08]">
+    <p className="mt-3 flex gap-2 rounded-xl border border-warning/25 bg-warning-light px-3 py-2 text-[13px] leading-relaxed text-[#8A6620]">
       <CircleAlert aria-hidden strokeWidth={2} className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{children}</span>
     </p>

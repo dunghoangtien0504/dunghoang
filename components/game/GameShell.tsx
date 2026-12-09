@@ -106,7 +106,7 @@ export default function GameShell() {
           <span
             aria-live="polite"
             className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold ${
-              laLuotToi ? 'bg-[#FCEBE4] text-brand-accent' : 'bg-surface-3 text-text-secondary'
+              laLuotToi ? 'bg-[#FCE8EC] text-brand-accent' : 'bg-surface-3 text-text-secondary'
             }`}
           >
             <QuanCo ten={nguoiHienTai.ten} mau={nguoiHienTai.mau} laMinh={laLuotToi} />
@@ -180,8 +180,8 @@ export default function GameShell() {
                   onClick={() => setTab(t)}
                   className={`tkl-cham tkl-focus min-h-[44px] flex-1 rounded-xl border text-sm font-semibold ${
                     tab === t
-                      ? 'border-brand-accent bg-[#FCEBE4] text-brand-accent'
-                      : 'border-border bg-[#FFFDF8] text-text-secondary'
+                      ? 'border-brand-accent bg-[#FCE8EC] text-brand-accent'
+                      : 'border-border bg-[#FFFFFF] text-text-secondary'
                   }`}
                 >
                   {t === 'tai-chinh' ? 'Bảng tài chính' : 'Nhật ký'}
@@ -206,7 +206,7 @@ export default function GameShell() {
 
       {/* ── Thanh hành động dính đáy trên mobile ── */}
       {laLuotToi && !game.theDangMo && !moNganHang && (
-        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-border bg-[#FFFDF8]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-border bg-[#FFFFFF]/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
           <NutNganHang onClick={() => setMoNganHang(true)} />
           <div className="flex-1">
             <NutHanhDong game={game} setGame={setGame} />

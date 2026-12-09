@@ -93,8 +93,8 @@ export default function ManHinhChonNghe({
                 aria-pressed={chon}
                 className={`tkl-cham tkl-focus relative overflow-hidden rounded-[0.875rem] border p-4 text-left ${
                   chon
-                    ? 'border-brand-accent bg-[#FCEBE4] shadow-card-md'
-                    : 'border-[#E2DCCC] bg-[#FFFDF8] shadow-card hover:border-brand-border/45'
+                    ? 'border-brand-accent bg-[#FCE8EC] shadow-card-md'
+                    : 'border-[#E2DFDA] bg-[#FFFFFF] shadow-card hover:border-brand-border/45'
                 }`}
               >
                 {chon && (
@@ -178,7 +178,7 @@ export default function ManHinhChonNghe({
                     aria-pressed={soDoiThu === n}
                     className={`tkl-cham tkl-focus tkl-so min-h-[48px] flex-1 rounded-xl border text-sm font-semibold ${
                       soDoiThu === n
-                        ? 'border-brand-accent bg-[#FCEBE4] text-brand-accent'
+                        ? 'border-brand-accent bg-[#FCE8EC] text-brand-accent'
                         : 'border-border text-text-secondary hover:bg-surface-3'
                     }`}
                   >
@@ -192,7 +192,7 @@ export default function ManHinhChonNghe({
       </div>
 
       {/* ── Thanh bắt đầu dính đáy, luôn thấy được ── */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[#FFFDF8]/95 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[#FFFFFF]/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <span className="hidden min-w-0 flex-1 items-center gap-2 text-sm text-text-secondary sm:flex">
             <Target aria-hidden strokeWidth={2} className="h-4 w-4 shrink-0 text-brand-olive" />

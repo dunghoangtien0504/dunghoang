@@ -86,7 +86,7 @@ export default function ManHinhKetQua({
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] ${
               kq.thangCuoc
                 ? 'border-success/25 bg-success-light text-success'
-                : 'border-warning/25 bg-warning-light text-[#5F5D08]'
+                : 'border-warning/25 bg-warning-light text-[#8A6620]'
             }`}
           >
             {kq.thangCuoc ? (
@@ -281,7 +281,7 @@ export default function ManHinhKetQua({
           <button
             type="button"
             onClick={onChoiLai}
-            className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFDF8] font-semibold text-text-secondary hover:bg-surface-3"
+            className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFFFF] font-semibold text-text-secondary hover:bg-surface-3"
           >
             <RotateCcw aria-hidden strokeWidth={2} className="h-4 w-4" />
             Chơi lại với nghề khác
@@ -290,7 +290,7 @@ export default function ManHinhKetQua({
             href={linkChiaSe}
             target="_blank"
             rel="noopener noreferrer"
-            className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFDF8] font-semibold text-text-secondary hover:bg-surface-3"
+            className="tkl-cham tkl-focus inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-[#FFFFFF] font-semibold text-text-secondary hover:bg-surface-3"
           >
             <Share2 aria-hidden strokeWidth={2} className="h-4 w-4" />
             Thách bạn bè chơi thử

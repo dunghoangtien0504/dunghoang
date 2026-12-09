@@ -99,12 +99,12 @@ function emailKeHoach(ten: string, email: string, kq: KetQuaVan): string {
 
   return `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
-<body style="margin:0;padding:0;background:#F6F0E4;font-family:Georgia,serif;">
+<body style="margin:0;padding:0;background:#FBFAF7;font-family:Georgia,serif;">
   <div style="max-width:600px;margin:0 auto;padding:32px 16px;">
-    <div style="background:#fff;border:1px solid #DDD8CB;border-radius:12px;padding:36px 32px;">
-      <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7A8C7E;margin:0 0 24px;text-align:center;">DungHoang.com</p>
+    <div style="background:#fff;border:1px solid #E2DFDA;border-radius:12px;padding:36px 32px;">
+      <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#6B6B6B;margin:0 0 24px;text-align:center;">DungHoang.com</p>
 
-      <h1 style="font-size:22px;line-height:1.4;color:#0D2B1A;margin:0 0 18px;">Chào ${escapeHtml(ten)}, đây là bảng kế hoạch dòng tiền</h1>
+      <h1 style="font-size:22px;line-height:1.4;color:#002D31;margin:0 0 18px;">Chào ${escapeHtml(ten)}, đây là bảng kế hoạch dòng tiền</h1>
 
       <p style="font-size:16px;line-height:1.8;color:#333;margin:0 0 18px;">${escapeHtml(dong)}</p>
 
@@ -114,7 +114,7 @@ function emailKeHoach(ten: string, email: string, kq: KetQuaVan): string {
       </p>
 
       <div style="text-align:center;margin:28px 0;">
-        <a href="${LINK_KE_HOACH}" style="display:inline-block;background:#C0390E;color:#fff;text-decoration:none;padding:14px 30px;border-radius:8px;font-size:15px;font-weight:bold;">Mở bảng kế hoạch</a>
+        <a href="${LINK_KE_HOACH}" style="display:inline-block;background:#DC143C;color:#fff;text-decoration:none;padding:14px 30px;border-radius:8px;font-size:15px;font-weight:bold;">Mở bảng kế hoạch</a>
       </div>
 
       <p style="font-size:16px;line-height:1.8;color:#333;margin:0 0 18px;">

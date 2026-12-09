@@ -41,28 +41,28 @@ export default function TaiKhoanPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#f5f5f0] flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-[#1D9E75] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#F3F1ED] flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-[#1A4335] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0]">
+    <div className="min-h-screen bg-[#F3F1ED]">
       {/* Nav */}
       <nav className="bg-white border-b border-gray-100 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link href="/portal" className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#0d2b1a]">
+          <Link href="/portal" className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#002D31]">
             <ArrowLeft size={16} />
             Về khu học
           </Link>
-          <span className="text-sm font-bold text-[#0d2b1a]">DungHoang.com</span>
+          <span className="text-sm font-bold text-[#002D31]">DungHoang.com</span>
         </div>
       </nav>
 
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-[#0d2b1a]">Tài khoản</h1>
+          <h1 className="text-2xl font-bold text-[#002D31]">Tài khoản</h1>
           <p className="text-gray-500 text-sm mt-1">Quản lý thông tin đăng nhập</p>
         </div>
 
@@ -74,7 +74,7 @@ export default function TaiKhoanPage() {
             </div>
             <div>
               <p className="text-xs text-gray-400 font-medium uppercase tracking-wide">Email</p>
-              <p className="text-sm font-medium text-[#0d2b1a]">{email}</p>
+              <p className="text-sm font-medium text-[#002D31]">{email}</p>
             </div>
           </div>
           <p className="text-xs text-gray-400">Email không thể thay đổi. Đây là tài khoản của bạn trên DungHoang.com.</p>
@@ -83,11 +83,11 @@ export default function TaiKhoanPage() {
         {/* Change password */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-9 h-9 bg-[#0d2b1a]/5 rounded-xl flex items-center justify-center">
-              <Lock size={18} className="text-[#0d2b1a]" />
+            <div className="w-9 h-9 bg-[#002D31]/5 rounded-xl flex items-center justify-center">
+              <Lock size={18} className="text-[#002D31]" />
             </div>
             <div>
-              <p className="font-semibold text-[#0d2b1a]">Đổi mật khẩu</p>
+              <p className="font-semibold text-[#002D31]">Đổi mật khẩu</p>
               <p className="text-xs text-gray-400">Mật khẩu mới sẽ có hiệu lực ngay lập tức</p>
             </div>
           </div>
@@ -97,20 +97,20 @@ export default function TaiKhoanPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1.5">Mật khẩu mới</label>
               <input type="password" value={password} onChange={e => setPassword(e.target.value)}
                 placeholder="Ít nhất 8 ký tự" required minLength={8}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/30" />
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A4335]/30" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1.5">Nhập lại mật khẩu mới</label>
               <input type="password" value={confirm} onChange={e => setConfirm(e.target.value)}
                 placeholder="Nhập lại cho chắc" required
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/30" />
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A4335]/30" />
             </div>
 
             {error   && <p className="text-red-500 text-sm">{error}</p>}
             {success && <p className="text-green-600 text-sm font-medium">{success}</p>}
 
             <button type="submit" disabled={loading || !password || !confirm}
-              className="w-full bg-[#0d2b1a] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#1D9E75] transition-colors disabled:opacity-50">
+              className="w-full bg-[#002D31] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#1A4335] transition-colors disabled:opacity-50">
               {loading ? 'Đang lưu...' : 'Lưu mật khẩu mới'}
             </button>
           </form>

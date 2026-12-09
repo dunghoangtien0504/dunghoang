@@ -68,7 +68,7 @@ export default function LessonPage() {
   if (loading || !lesson) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="w-6 h-6 border-2 border-[#1D9E75] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[#1A4335] border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -102,13 +102,13 @@ export default function LessonPage() {
         {/* Title + actions */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-lg font-bold text-[#0d2b1a] leading-snug">{lesson.title}</h1>
+            <h1 className="text-lg font-bold text-[#002D31] leading-snug">{lesson.title}</h1>
             <button
               onClick={markComplete}
               className={`flex-shrink-0 flex items-center gap-2 text-sm px-4 py-2 rounded-xl font-medium transition-all ${
                 completed
-                  ? 'bg-[#1D9E75]/10 text-[#1D9E75]'
-                  : 'bg-gray-100 text-gray-600 hover:bg-[#1D9E75]/10 hover:text-[#1D9E75]'
+                  ? 'bg-[#1A4335]/10 text-[#1A4335]'
+                  : 'bg-gray-100 text-gray-600 hover:bg-[#1A4335]/10 hover:text-[#1A4335]'
               }`}
             >
               <CheckCircle size={15} />
@@ -126,7 +126,7 @@ export default function LessonPage() {
               href="https://t.me/KentHoang"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs text-gray-500 hover:text-[#1D9E75] transition-colors"
+              className="flex items-center gap-2 text-xs text-gray-500 hover:text-[#1A4335] transition-colors"
             >
               <MessageCircle size={14} />
               Hỏi Tiểu Hà Mã trên Telegram
@@ -147,7 +147,7 @@ export default function LessonPage() {
           {prevLesson ? (
             <button
               onClick={() => router.push(`/portal/${slug}/${prevLesson.id}`)}
-              className="flex-1 flex items-center gap-2 bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-600 hover:border-[#1D9E75]/30 hover:text-[#1D9E75] transition-all"
+              className="flex-1 flex items-center gap-2 bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-600 hover:border-[#1A4335]/30 hover:text-[#1A4335] transition-all"
             >
               <ChevronLeft size={16} />
               <span className="truncate">{prevLesson.title}</span>
@@ -157,7 +157,7 @@ export default function LessonPage() {
           {nextLesson && (
             <button
               onClick={() => { markComplete(); router.push(`/portal/${slug}/${nextLesson.id}`) }}
-              className="flex-1 flex items-center justify-end gap-2 bg-[#0d2b1a] text-white rounded-xl px-4 py-3 text-sm hover:bg-[#1D9E75] transition-all"
+              className="flex-1 flex items-center justify-end gap-2 bg-[#002D31] text-white rounded-xl px-4 py-3 text-sm hover:bg-[#1A4335] transition-all"
             >
               <span className="truncate">{nextLesson.title}</span>
               <ChevronRight size={16} />
@@ -179,13 +179,13 @@ export default function LessonPage() {
                 key={l.id}
                 onClick={() => router.push(`/portal/${slug}/${l.id}`)}
                 className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                  isActive ? 'bg-[#1D9E75]/5 border-l-2 border-[#1D9E75]' : 'hover:bg-gray-50'
+                  isActive ? 'bg-[#1A4335]/5 border-l-2 border-[#1A4335]' : 'hover:bg-gray-50'
                 }`}
               >
-                <span className={`text-xs font-mono w-5 flex-shrink-0 ${isActive ? 'text-[#1D9E75]' : 'text-gray-300'}`}>
+                <span className={`text-xs font-mono w-5 flex-shrink-0 ${isActive ? 'text-[#1A4335]' : 'text-gray-300'}`}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className={`text-xs leading-snug flex-1 truncate ${isActive ? 'text-[#0d2b1a] font-medium' : 'text-gray-600'}`}>
+                <span className={`text-xs leading-snug flex-1 truncate ${isActive ? 'text-[#002D31] font-medium' : 'text-gray-600'}`}>
                   {l.title}
                 </span>
               </button>

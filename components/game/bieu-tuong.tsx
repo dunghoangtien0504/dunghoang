@@ -35,14 +35,14 @@ export interface SacO {
 }
 
 export const SAC_O: Record<LoaiO, SacO> = {
-  'ngay-luong':    { Icon: Banknote,       nen: '#E6F1EA', vien: '#2D7A4F', muc: '#1D5637', nhan: 'Ngày Lương' },
-  'co-hoi':        { Icon: KeyRound,       nen: '#FCEBE4', vien: '#C0390E', muc: '#8E2A08', nhan: 'Cơ Hội' },
+  'ngay-luong':    { Icon: Banknote,       nen: '#E6F1EA', vien: '#1A4335', muc: '#1D5637', nhan: 'Ngày Lương' },
+  'co-hoi':        { Icon: KeyRound,       nen: '#FCE8EC', vien: '#DC143C', muc: '#8E2A08', nhan: 'Cơ Hội' },
   'cho-doi':       { Icon: Store,          nen: '#E6EFF6', vien: '#1D6FA4', muc: '#14507A', nhan: 'Chợ Đời' },
-  'tieu-vat':      { Icon: ShoppingBag,    nen: '#F6F4DC', vien: '#88860B', muc: '#5F5D08', nhan: 'Tiêu Vặt' },
+  'tieu-vat':      { Icon: ShoppingBag,    nen: '#F6F4DC', vien: '#B8882D', muc: '#8A6620', nhan: 'Tiêu Vặt' },
   'giong-bao':     { Icon: CloudLightning, nen: '#FBE9E9', vien: '#DC2626', muc: '#991B1B', nhan: 'Giông Bão' },
-  'nghia-tinh':    { Icon: HeartHandshake, nen: '#EFF2DF', vien: '#88860B', muc: '#5F5D08', nhan: 'Nghĩa Tình' },
+  'nghia-tinh':    { Icon: HeartHandshake, nen: '#EFF2DF', vien: '#B8882D', muc: '#8A6620', nhan: 'Nghĩa Tình' },
   'them-mieng-an': { Icon: Baby,           nen: '#F1ECF7', vien: '#7A3FA0', muc: '#592C76', nhan: 'Thêm Miệng Ăn' },
-  'mat-viec':      { Icon: TrendingDown,   nen: '#E8EAE7', vien: '#3D6B4A', muc: '#0D2B1A', nhan: 'Mất Việc' },
+  'mat-viec':      { Icon: TrendingDown,   nen: '#E8EAE7', vien: '#4A605A', muc: '#002D31', nhan: 'Mất Việc' },
 }
 
 export const ICON_NGHE: Record<string, LucideIcon> = {

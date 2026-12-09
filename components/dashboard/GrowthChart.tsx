@@ -47,9 +47,9 @@ export default function GrowthChart({ data }: { data?: GrowthDay[] | null }) {
       </div>
       <ResponsiveContainer width="100%" height={195}>
         <LineChart data={chartData} margin={{ top: 4, right: 4, left: -15, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#DDD8CB" vertical={false} />
-          <XAxis dataKey="date" tick={{ fill: '#7A8C7E', fontSize: 9 }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fill: '#7A8C7E', fontSize: 10 }} axisLine={false} tickLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E2DFDA" vertical={false} />
+          <XAxis dataKey="date" tick={{ fill: '#6B6B6B', fontSize: 9 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: '#6B6B6B', fontSize: 10 }} axisLine={false} tickLine={false} />
           <Tooltip content={<CustomTooltip />} />
           <Legend
             formatter={(v) => (
@@ -59,8 +59,8 @@ export default function GrowthChart({ data }: { data?: GrowthDay[] | null }) {
             )}
             wrapperStyle={{ paddingTop: '8px' }}
           />
-          <Line type="monotone" dataKey="enrollments" stroke="#0D2B1A" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
-          <Line type="monotone" dataKey="newUsers"    stroke="#3D6B4A" strokeWidth={2}   dot={false} activeDot={{ r: 4 }} />
+          <Line type="monotone" dataKey="enrollments" stroke="#002D31" strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} />
+          <Line type="monotone" dataKey="newUsers"    stroke="#4A605A" strokeWidth={2}   dot={false} activeDot={{ r: 4 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>
