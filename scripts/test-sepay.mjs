@@ -26,10 +26,11 @@ const amount = Number(process.argv[3]) || 868686
 async function run() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || env.NEXT_PUBLIC_SITE_URL || 'http://localhost:5000'
   const webhookUrl = `${siteUrl}/api/webhooks/sepay`
-  const secret = process.env.SEPAY_WEBHOOK_SECRET || env.SEPAY_WEBHOOK_SECRET || 'DH_SEPAY_2026'
+  const secret = process.env.SEPAY_WEBHOOK_SECRET || env.SEPAY_WEBHOOK_SECRET
 
   console.log(`🚀 Đang giả lập webhook Sepay tới: ${webhookUrl}`)
-  console.log(`🔑 Sử dụng Secret Key gửi đi: "${secret}"`)
+  if (!secret) { console.error("Thiếu SEPAY_WEBHOOK_SECRET"); process.exit(1) }
+  console.log("🔑 Đã nạp Secret Key (ẩn)")
   console.log(`📦 Mã đơn: ${orderCode}, Số tiền nhận: ${amount.toLocaleString('vi-VN')}₫`)
 
   const payload = {

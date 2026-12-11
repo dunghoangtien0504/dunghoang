@@ -2,6 +2,40 @@
 
 Mục mới ở trên cùng. Repo công khai: không ghi thông tin khách hay giá trị bí mật.
 
+## 2026-12-10 — Bí mật cron và webhook Sepay lộ trong repo công khai
+- **Hiện tượng:** `vercel.json` ghi cứng `?secret=...` trong đường dẫn cron. Giá trị này trùng `CRON_SECRET` thật. `SEPAY_WEBHOOK_SECRET` thật cũng trùng giá trị mặc định ghi cứng trong `scripts/test-sepay.mjs`. Cả hai đều dễ đoán và đã nằm trong lịch sử git.
+- **Nguyên nhân gốc:** đặt bí mật theo kiểu `DH_..._2026` rồi chép thẳng vào file cấu hình và script. Route cron nhận bí mật qua query string, nhưng Vercel Cron tự gửi `Authorization: Bearer $CRON_SECRET` nên không cần.
+- **Đã sửa:**
+  - Thêm `lib/secure-compare.ts` (so sánh thời gian không đổi, nhận Bearer).
+  - Hai route cron và webhook Sepay dùng hàm này.
+  - Bỏ `?secret=` khỏi `vercel.json`, bỏ cron `send-challenge` vì route không tồn tại.
+  - `test-sepay.mjs` không còn giá trị mặc định.
+  - Đã sinh bí mật mới (48 ký tự hex) trong `.env.local`.
+- **Còn phải làm tay:** đặt `CRON_SECRET` và `SEPAY_WEBHOOK_SECRET` mới trên Vercel, đổi API key trong cấu hình webhook Sepay, rồi deploy lại. Bí mật cũ vẫn nằm trong lịch sử git nên coi như đã lộ.
+- **Luật:** không ghi bí mật vào file được commit. Bí mật phải ngẫu nhiên, không đặt theo mẫu tên + năm. Không nhận bí mật qua URL. Script test không được có giá trị mặc định cho bí mật.
+- **Kiểm tra lại:** `git grep -n 'DH_CRON_SECRET\|DH_SEPAY'` không còn kết quả. Gọi `/api/cron/send-nurture` không có header phải trả 401. Gọi với `Authorization: Bearer <CRON_SECRET mới>` phải trả 200.
+
+## 2026-12-11 — SSH vào nhầm IP VPS
+- **Hiện tượng:** `ssh root@103.97.127.43 -p 2018` báo `Host key verification failed`.
+- **Nguyên nhân gốc:** Claude lấy IP trong `.claude/settings.local.json`. Đó là lệnh cũ chạy trên máy Windows, và IP này không phải VPS hiện tại. VPS thật là `103.97.127.144:2018`, đăng nhập bằng khóa `~/.ssh/elysian_vps`, IP này đã có sẵn trong known_hosts.
+- **Đã sửa:** dùng `ssh -p 2018 -i ~/.ssh/elysian_vps -o IdentitiesOnly=yes root@103.97.127.144`.
+- **Luật:** tìm VPS thì xem `~/.ssh/known_hosts` và các khóa trong `~/.ssh` trước, không lấy IP từ lệnh cũ trong settings. Không tắt StrictHostKeyChecking để "chữa" lỗi host key.
+- **Kiểm tra lại:** `ssh ... 'hostname'` trả về `srv-n8f8x`.
+
+## 2026-12-10 — Tên máy trên Tailscale bị mất chữ ("kent-hong")
+- **Hiện tượng:** máy Mac hiện trong Tailscale với tên `kent-hong`. Claude báo lại tên này cho người dùng mà không nhận ra là sai.
+- **Nguyên nhân gốc:** tên máy macOS là "Kent Hoàng". Khi Tailscale tạo tên máy, nó bỏ luôn chữ "à" thay vì đổi thành "a".
+- **Đã sửa:** chạy `Tailscale set --hostname=kent-hoang` (dùng CLI nằm trong Tailscale.app).
+- **Luật:** tên máy có dấu tiếng Việt thì sau khi cài Tailscale phải kiểm tra tên máy. Nếu sai thì đặt lại bằng `--hostname` có dấu gạch ngang. Khi đọc kết quả lệnh, kiểm tra cả tên chứ không chỉ IP.
+- **Kiểm tra lại:** `/Applications/Tailscale.app/Contents/MacOS/Tailscale status` hiện `kent-hoang`.
+
+## 2026-12-10 — `gh auth login --web` chạy nền bị hết giờ (exit 1)
+- **Hiện tượng:** lệnh đăng nhập GitHub CLI chạy nền báo `failed to authenticate via web browser: context deadline exceeded`. Dù vậy, `gh auth status` vẫn cho thấy đã đăng nhập.
+- **Nguyên nhân gốc:** mã đăng nhập một lần có hạn khoảng 15 phút, người dùng không nhập kịp với phiên đó. Lượt đăng nhập thành công là một phiên khác.
+- **Đã sửa:** không cần sửa. Đã kiểm tra lại bằng `gh auth status` và thấy đã đăng nhập.
+- **Luật:** khi chạy `gh auth login --web` cho người dùng, báo rằng mã có hạn khoảng 15 phút. Kết luận đăng nhập được hay không dựa vào `gh auth status`, không dựa vào mã thoát của lệnh login.
+- **Kiểm tra lại:** `~/.local/bin/gh auth status` hiện dấu ✓ Logged in.
+
 ## 2026-12-09 — Đổi giao diện: font mới không lên, màu gắn cứng khắp nơi
 - **Hiện tượng:** (1) sau khi thêm `font-serif` (Playfair) vào `tailwind.config.ts`, chữ nghiêng vẫn hiện font serif mặc định; (2) chỉ sửa token trong config thì gần như không đổi gì trên trang.
 - **Nguyên nhân gốc:** (1) `next dev` đang chạy không nạp lại thay đổi `fontFamily` trong config; (2) 53 file trong `app/` và `components/` gắn cứng mã màu dạng `bg-[#0D2B1A]` (khoảng 2.100 chỗ), không đi qua token.

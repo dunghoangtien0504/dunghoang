@@ -1,3 +1,4 @@
+import { safeEqual } from '@/lib/secure-compare'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { sendEmail } from '@/lib/resend'
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   try {
     // Xác thực API Key từ Sepay
     const apiKey = req.headers.get('authorization')?.replace('Apikey ', '')
-    if (apiKey !== process.env.SEPAY_WEBHOOK_SECRET) {
+    if (!safeEqual(apiKey, process.env.SEPAY_WEBHOOK_SECRET)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

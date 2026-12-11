@@ -1,15 +1,11 @@
 {
   "crons": [
     {
-      "path": "/api/cron/send-challenge?secret=DH_CRON_SECRET_2026",
+      "path": "/api/cron/send-khoa1",
       "schedule": "0 1 * * *"
     },
     {
-      "path": "/api/cron/send-khoa1?secret=DH_CRON_SECRET_2026",
-      "schedule": "0 1 * * *"
-    },
-    {
-      "path": "/api/cron/send-nurture?secret=DH_CRON_SECRET_2026",
+      "path": "/api/cron/send-nurture",
       "schedule": "0 1 * * *"
     }
   ]
