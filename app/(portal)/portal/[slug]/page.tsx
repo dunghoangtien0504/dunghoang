@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { isSoftware } from '@/lib/software'
+import SoftwarePage from '@/components/portal/SoftwarePage'
 import {
   ChevronDown, ChevronRight, CheckCircle2, Circle,
   Clock, Send, Lock, ExternalLink, MessageSquare,
@@ -300,7 +302,13 @@ function DayCard({
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
-export default function CoursePage() {
+// Phần mềm không có bài học: chỉ có nút tải và các bước cài
+export default function PortalItemPage() {
+  const { slug } = useParams<{ slug: string }>()
+  return isSoftware(slug) ? <SoftwarePage id={slug} /> : <CoursePage />
+}
+
+function CoursePage() {
   const { slug } = useParams<{ slug: string }>()
   const router   = useRouter()
 

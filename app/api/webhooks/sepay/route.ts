@@ -7,6 +7,8 @@ import { getKhoa1EmailDay1 } from '@/lib/emails/khoa1-onboarding'
 import { formatVND } from '@/lib/products'
 import { getLandingEmailDay1 } from '@/lib/emails/landing-onboarding'
 import { getMetaAIAgentWelcome } from '@/lib/emails/meta-ai-agent-welcome'
+import { getSoftwareWelcome } from '@/lib/emails/software-welcome'
+import { isSoftware } from '@/lib/software'
 
 // Sepay gửi POST này mỗi khi có tiền vào tài khoản
 export async function POST(req: NextRequest) {
@@ -22,7 +24,7 @@ export async function POST(req: NextRequest) {
 
     // Tìm mã đơn hàng trong nội dung chuyển khoản
     // Hỗ trợ cả trường hợp app ngân hàng tự động bỏ dấu gạch ngang (VD: DHMBAX7TO8P thay vì DH-MBA-X7TO8P)
-    const orderCodeMatch = content?.match(/DH-?(CT|MINI|K1|K2|LP|MBA|HDCV)-?([A-Z0-9]+)/i)
+    const orderCodeMatch = content?.match(/DH-?(CT|MINI|K1|K2|LP|MBA|HDCV|PCRM|PERP|PAPP|PALL)-?([A-Z0-9]+)/i)
     if (!orderCodeMatch) {
       console.log('[sepay] Không có mã DH trong nội dung:', content)
       return NextResponse.json({ message: 'Bỏ qua — không có mã đơn hàng' }, { status: 200 })
@@ -204,7 +206,10 @@ export async function POST(req: NextRequest) {
       }
 
       await safe('gửi email chào mừng', async () => {
-      if (order.course_id === 'meta-ai-agent') {
+      if (isSoftware(order.course_id)) {
+        const welcome = getSoftwareWelcome(name, order.course_id, accessUrl)
+        await sendEmail({ to: email, subject: welcome.subject, html: welcome.html })
+      } else if (order.course_id === 'meta-ai-agent') {
         const welcome = getMetaAIAgentWelcome(name, accessUrl)
         await sendEmail({ to: email, subject: welcome.subject, html: welcome.html })
       } else if (order.course_id === 'landing-page') {

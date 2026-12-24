@@ -19,6 +19,10 @@ const COURSE_CATEGORY: Record<string, string> = {
   'landing-page':  'Vibe Coding',
   'khoa-1':        'AI Agent',
   'khoa2_2768':    'Coaching',
+  'crm-cong-ty':      'Phần mềm',
+  'erp-cong-ty':      'Phần mềm',
+  'mini-app-cong-ty': 'Phần mềm',
+  'combo-phan-mem':   'Phần mềm',
 }
 
 const CATEGORY_COLOR: Record<string, string> = {
@@ -27,6 +31,7 @@ const CATEGORY_COLOR: Record<string, string> = {
   'Vibe Coding':'bg-brand-olive/10 text-brand-olive border border-brand-olive/20',
   'AI Agent':   'bg-brand-accent/10 text-brand-accent border border-brand-accent/20',
   'Coaching':   'bg-brand-dark/10 text-brand-dark border border-brand-dark/20',
+  'Phần mềm':   'bg-brand-sage/10 text-brand-sage border border-brand-sage/20',
 }
 
 export default function CoursesPage() {

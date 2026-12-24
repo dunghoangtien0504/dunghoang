@@ -45,6 +45,7 @@ export default function NotFound() {
             {[
               { label: 'Khoá học',        href: '/#khoa-hoc' },
               { label: 'Meta AI Agent',   href: '/meta-ai-agent' },
+              { label: 'Phần mềm',        href: '/phan-mem' },
               { label: 'Khu học viên',    href: '/portal' },
               { label: 'Cộng tác viên',   href: '/portal/cong-tac-vien' },
             ].map(l => (

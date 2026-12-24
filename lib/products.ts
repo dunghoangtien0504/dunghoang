@@ -54,6 +54,37 @@ export const PRODUCTS: Record<string, Product> = {
     codePrefix: 'DH-MBA',
     successUrl: '/cam-on-meta-ai-agent',
   },
+  // ── PHẦN MỀM — khách tải mã nguồn về tự cài, xem lib/software.ts ──────────────
+  // Tiền tố bắt đầu bằng P, không trùng đầu với tiền tố cũ (app ngân hàng hay bỏ dấu gạch).
+  // Thêm tiền tố mới thì thêm luôn vào regex trong app/api/webhooks/sepay/route.ts
+  'crm-cong-ty': {
+    id:         'crm-cong-ty',
+    name:       'CRM Công ty',
+    price:      1686868,
+    codePrefix: 'DH-PCRM',
+    successUrl: '/cam-on-phan-mem',
+  },
+  'erp-cong-ty': {
+    id:         'erp-cong-ty',
+    name:       'ERP Công ty',
+    price:      1868686,
+    codePrefix: 'DH-PERP',
+    successUrl: '/cam-on-phan-mem',
+  },
+  'mini-app-cong-ty': {
+    id:         'mini-app-cong-ty',
+    name:       'Mini App & Trang web bán hàng',
+    price:      1168686,
+    codePrefix: 'DH-PAPP',
+    successUrl: '/cam-on-phan-mem',
+  },
+  'combo-phan-mem': {
+    id:         'combo-phan-mem',
+    name:       'Trọn bộ CRM + ERP + Mini App',
+    price:      3868686,
+    codePrefix: 'DH-PALL',
+    successUrl: '/cam-on-phan-mem',
+  },
 }
 
 /** Tên ngắn hiển thị trong admin/portal — nguồn duy nhất, dùng chung mọi nơi */
@@ -67,6 +98,10 @@ export const COURSE_SHORT_NAMES: Record<string, string> = {
   'landing-page':      'Landing Page Siêu Chuyển Đổi',
   'meta-ai-agent':     'Setup Meta AI Agent',
   'hoi-dong-co-van':   'Hội Đồng Cố Vấn AI',
+  'crm-cong-ty':       'CRM Công ty',
+  'erp-cong-ty':       'ERP Công ty',
+  'mini-app-cong-ty':  'Mini App & Web',
+  'combo-phan-mem':    'Combo CRM + ERP + Mini App',
 }
 
 /** Lấy tên ngắn an toàn cho 1 course_id bất kỳ */

@@ -2,6 +2,13 @@
 
 Mục mới ở trên cùng. Repo công khai: không ghi thông tin khách hay giá trị bí mật.
 
+## 2026-12-24 — Web không chạy thử được trên Mac: `tsc: Permission denied`
+- **Hiện tượng:** `npx tsc`, `next build` báo `Permission denied`; `.claude/launch.json` trỏ tới `C:\Program Files\nodejs`.
+- **Nguyên nhân gốc:** `node_modules` chép từ máy Windows sang, thiếu quyền chạy và thiếu bản dựng cho Mac.
+- **Đã sửa:** Không đụng `node_modules` có sẵn. Chép mã sang thư mục tạm, `npm ci`, chạy với Supabase giả trên máy.
+- **Luật:** Đổi máy thì chạy `npm ci`, không chép `node_modules`. Thử luồng mua thì dùng Supabase giả, không dùng `.env.local` vì nó trỏ vào dữ liệu thật.
+- **Cách kiểm tra lại:** `npx tsc --noEmit` chạy được và không báo lỗi.
+
 ## 2026-12-10 — Bí mật cron và webhook Sepay lộ trong repo công khai
 - **Hiện tượng:** `vercel.json` ghi cứng `?secret=...` trong đường dẫn cron. Giá trị này trùng `CRON_SECRET` thật. `SEPAY_WEBHOOK_SECRET` thật cũng trùng giá trị mặc định ghi cứng trong `scripts/test-sepay.mjs`. Cả hai đều dễ đoán và đã nằm trong lịch sử git.
 - **Nguyên nhân gốc:** đặt bí mật theo kiểu `DH_..._2026` rồi chép thẳng vào file cấu hình và script. Route cron nhận bí mật qua query string, nhưng Vercel Cron tự gửi `Authorization: Bearer $CRON_SECRET` nên không cần.

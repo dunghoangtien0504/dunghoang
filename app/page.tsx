@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, BookOpen, Users, CheckCircle, Newspaper } from 'lucide-react'
 import { getRecentPosts } from '@/lib/posts'
 import SiteNav from '@/components/SiteNav'
+import { PRODUCTS as SW, formatVND } from '@/lib/products'
 import MetaPixel from '@/components/MetaPixel'
 import AffiliateTracker from '@/components/AffiliateTracker'
 import FloatingButtons from '@/components/FloatingButtons'
@@ -161,6 +162,16 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+
+        {/* Phần mềm: bán riêng, không nằm trong bậc thang khóa học */}
+        <Link href="/phan-mem"
+          className="group flex flex-col sm:flex-row sm:items-center gap-4 bg-[#EDF2EF] border border-[#1A4335]/15 rounded-2xl p-5 hover:border-[#1A4335]/40 transition-colors">
+          <div className="flex-1 space-y-1">
+            <p className="font-bold text-[#002D31]">Phần mềm quản lý: CRM, ERP, Mini App</p>
+            <p className="text-sm text-[#4A605A] leading-relaxed">Mua một lần, cài trên máy của bạn. Mua lẻ từ {formatVND(SW['mini-app-cong-ty'].price)}, trọn bộ {formatVND(SW['combo-phan-mem'].price)}.</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1A4335]">Xem phần mềm <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></span>
+        </Link>
       </section>
 
       {/* ── Social proof ───────────────────────────────────────── */}
@@ -291,6 +302,7 @@ export default function HomePage() {
             <Link href="/mini-trang-ban-hang" className="hover:text-[#4A605A]">Trang Bán Hàng</Link>
             <Link href="/24-ai-agent" className="hover:text-[#4A605A]">24 AI Agent</Link>
             <Link href="/coaching" className="hover:text-[#4A605A]">Có Đội</Link>
+            <Link href="/phan-mem" className="hover:text-[#4A605A]">Phần mềm</Link>
             <Link href="/portal" className="hover:text-[#4A605A]">Portal học viên</Link>
           </div>
         </div>

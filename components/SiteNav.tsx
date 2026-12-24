@@ -72,6 +72,10 @@ export default function SiteNav() {
             )}
           </div>
 
+          <Link href="/phan-mem"
+            className="text-sm text-[#4A605A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EDF2EF] hover:text-[#002D31] transition-colors">
+            Phần mềm
+          </Link>
           <Link href="/tin-tuc"
             className="text-sm text-[#4A605A] font-medium px-3 py-1.5 rounded-lg hover:bg-[#EDF2EF] hover:text-[#002D31] transition-colors">
             Tin tức

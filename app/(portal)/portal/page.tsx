@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/lib/useAuth'
+import { isSoftware } from '@/lib/software'
 import { BookOpen, Lock, CheckCircle, ChevronRight } from 'lucide-react'
 
 type Enrollment = {
@@ -21,6 +22,10 @@ const COURSE_ACCENT: Record<string, string> = {
   'hoi-dong-co-van': 'bg-yellow-600',
   khoa2_2768:        'bg-purple-600',
   '1kem1':           'bg-orange-600',
+  'crm-cong-ty':      'bg-[#1A4335]',
+  'erp-cong-ty':      'bg-[#1A4335]',
+  'mini-app-cong-ty': 'bg-[#1A4335]',
+  'combo-phan-mem':   'bg-[#1A4335]',
 }
 
 const COURSE_EMOJI: Record<string, string> = {
@@ -32,6 +37,10 @@ const COURSE_EMOJI: Record<string, string> = {
   'hoi-dong-co-van': '👑',
   khoa2_2768:        '🤝',
   '1kem1':           '🎯',
+  'crm-cong-ty':      '💬',
+  'erp-cong-ty':      '🗂️',
+  'mini-app-cong-ty': '📱',
+  'combo-phan-mem':   '📦',
 }
 
 export default function DashboardPage() {
@@ -94,7 +103,7 @@ export default function DashboardPage() {
           <p className="text-[#FBFAF7]/50 text-xs font-mono uppercase tracking-widest">Khu học viên</p>
           <h1 className="text-xl font-black text-[#FBFAF7]">
             {enrollments.length > 0
-              ? `${enrollments.length} khóa đang chờ bạn`
+              ? `${enrollments.length} ${enrollments.some(e => isSoftware(e.course_id)) ? 'mục' : 'khóa'} đang chờ bạn`
               : 'Chưa có khóa học nào'}
           </h1>
         </div>

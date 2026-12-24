@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { X, Copy, Check, ExternalLink, Loader2, CheckCircle, AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { formatVND, PRODUCTS } from '@/lib/products'
+import { isSoftware } from '@/lib/software'
 import { trackPurchase, trackInitiateCheckout } from '@/lib/fbq'
 import { getCookie } from '@/lib/cookies'
 import { supabase } from '@/lib/supabase'
@@ -320,6 +321,12 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
           {/* ── STEP: FORM ── */}
           {step === 'form' && (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {PRODUCTS[productId] && (
+                <div className="flex items-baseline justify-between gap-4 text-[#002D31]">
+                  <span className="font-semibold text-sm">{PRODUCTS[productId].name}</span>
+                  <span className="font-bold whitespace-nowrap">{formatVND(PRODUCTS[productId].price)}</span>
+                </div>
+              )}
               <div className="bg-[#EDF2EF] border border-[#1A4335]/20 rounded-2xl p-4 text-sm text-[#4A605A] leading-relaxed">
                 Điền tên + email, mình tạo mã đơn riêng cho bạn. Sau khi chuyển khoản đúng mã,
                 hệ thống tự kích hoạt và gửi link vào khu học trong 1–2 phút. Không cần tạo tài khoản trước.
@@ -337,7 +344,7 @@ export default function CheckoutModal({ productId, open, onClose, prefillEmail =
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">Email nhận khoá học</label>
+                  <label className="block text-sm font-medium text-[#4A605A] mb-1.5">{isSoftware(productId) ? 'Email nhận tệp cài' : 'Email nhận khoá học'}</label>
                   <input
                     type="email"
                     value={email}
