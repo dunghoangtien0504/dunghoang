@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const orderCodeMatch = content?.match(/DH-?(CT|MINI|K1|K2|LP|MBA|HDCV|PCRM|PERP|PAPP|PALL)-?([A-Z0-9]+)/i)
     if (!orderCodeMatch) {
       console.log('[sepay] Không có mã DH trong nội dung:', content)
-      return NextResponse.json({ message: 'Bỏ qua — không có mã đơn hàng' }, { status: 200 })
+      return NextResponse.json({ success: true, message: 'Bỏ qua — không có mã đơn hàng' }, { status: 200 })
     }
 
     const prefix = orderCodeMatch[1].toUpperCase()
@@ -71,12 +71,12 @@ export async function POST(req: NextRequest) {
         `- Mã giao dịch Sepay: <code>${referenceCode || sepayId}</code>`
       await sendTelegramAlert(teleMessage)
 
-      return NextResponse.json({ message: 'Mã không khớp đơn nào — đã ghi lại để kiểm tra' })
+      return NextResponse.json({ success: true, message: 'Mã không khớp đơn nào — đã ghi lại để kiểm tra' })
     }
 
     // Đơn đã xử lý rồi
     if (order.status === 'completed') {
-      return NextResponse.json({ message: `Đơn ${orderCode} đã xử lý trước đó` })
+      return NextResponse.json({ success: true, message: `Đơn ${orderCode} đã xử lý trước đó` })
     }
 
     const email = (order.subscribers as { email: string; name: string } | null)?.email || order.email
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
         .eq('order_code', orderCode)
 
       console.log(`[sepay] ${orderCode} thiếu ${formatVND(shortfall)} — đã gửi email ${email}`)
-      return NextResponse.json({ message: `Thiếu ${formatVND(shortfall)} — đã gửi email nhắc` })
+      return NextResponse.json({ success: true, message: `Thiếu ${formatVND(shortfall)} — đã gửi email nhắc` })
     }
 
     // ── Đủ tiền → kích hoạt ──────────────────────────────────────────
